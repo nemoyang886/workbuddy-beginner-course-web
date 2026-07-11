@@ -1,0 +1,614 @@
+(() => {
+  const q = (selector, root = document) => root.querySelector(selector);
+  const qa = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  const escapeHtml = (value) => String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
+  const actionBar = (teacher, learner, done) => `
+    <div class="action-bar reveal" style="--i:4">
+      <div><b>老师演示</b><span>${teacher}</span></div>
+      <div><b>学员跟做</b><span>${learner}</span></div>
+      <div><b>完成标志</b><span>${done}</span></div>
+    </div>`;
+
+  const sectionBody = (number, title, desc, output) => `
+    <div class="section-layout">
+      <div class="section-number reveal" style="--i:0">${number}</div>
+      <div class="section-copy reveal" style="--i:1">
+        <h1>${title}</h1>
+        <p>${desc}</p>
+        <div class="section-output">本模块完成：${output}</div>
+      </div>
+    </div>`;
+
+  const promptBody = ({guide, note, output, label, text}) => `
+    <div class="prompt-layout">
+      <aside class="prompt-guide reveal" style="--i:0">
+        <h2>${guide}</h2>
+        <p>${note}</p>
+        <div class="output">本页产出：${output}</div>
+      </aside>
+      <div class="prompt-box reveal" style="--i:1">
+        <div class="prompt-head">
+          <span>${label}</span>
+          <button type="button" class="copy-button" data-copy-button>复制提示词</button>
+        </div>
+        <pre data-copy-source>${escapeHtml(text)}</pre>
+      </div>
+    </div>`;
+
+  const slides = [
+    {
+      type:"cover", module:"开场", color:"#155eef", title:"零基础上手 WorkBuddy 小龙虾",
+      body:`
+        <img class="cover-image" src="images/cover-workbuddy-image2.webp" alt="WorkBuddy 小龙虾 AI 工作流课程主视觉" fetchpriority="high">
+        <div class="cover-content">
+          <div class="cover-label reveal" style="--i:0">AI 工作流零基础体验课 · 3 小时实操</div>
+          <h1 class="cover-title reveal" style="--i:1"><span>零基础上手</span><span>WorkBuddy 小龙虾</span></h1>
+          <p class="cover-subtitle reveal" style="--i:2">完成安装 · 生成个人表达风格说明书 · 让 AI 认识你 · 跑通第一个长期联系工作流</p>
+        </div>`
+    },
+    {
+      module:"概念扫盲", color:"#155eef", kicker:"今天的目标", title:"今天只完成四件事",
+      body:`
+        <div class="outcome-grid">
+          <div class="outcome-card reveal" style="--i:0"><span class="card-number">01</span><h2>装得上</h2><p>完成下载、安装、登录，进入 WorkBuddy 首页。</p></div>
+          <div class="outcome-card reveal" style="--i:1"><span class="card-number">02</span><h2>像自己</h2><p>生成并保存《个人表达风格说明书》。</p></div>
+          <div class="outcome-card reveal" style="--i:2"><span class="card-number">03</span><h2>认得我</h2><p>让 WorkBuddy 形成准确的个人工作画像。</p></div>
+          <div class="outcome-card reveal" style="--i:3"><span class="card-number">04</span><h2>做成一件事</h2><p>跑通一次长期联系／定联标准案例。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">不追求一次学完所有功能，只保证每个人亲手完成第一套 AI 工作流程。</div>`
+    },
+    {
+      module:"概念扫盲", color:"#155eef", kicker:"课堂规则", title:"零基础也能跟上的四条约定",
+      body:`
+        <div class="rule-grid">
+          <div class="rule-main reveal" style="--i:0"><strong>不会没关系，先跟着做出结果。</strong><p>电脑速度、打字速度和 AI 基础都不作为评价标准。今天只看四个成果有没有完成。</p></div>
+          <div class="rule-list">
+            <div class="rule-item reveal" style="--i:1"><b>1</b><span>老师演示一遍，再由全班一起操作。</span></div>
+            <div class="rule-item reveal" style="--i:2"><b>2</b><span>看到“停一下”页面，老师不会继续翻页。</span></div>
+            <div class="rule-item reveal" style="--i:3"><b>3</b><span>同一个问题超过 2 分钟，先找小郭同学补齐。</span></div>
+            <div class="rule-item reveal" style="--i:4"><b>4</b><span>提示词直接复制，现场不要求自己从零写。</span></div>
+          </div>
+        </div>`
+    },
+    {
+      module:"概念扫盲", color:"#155eef", kicker:"先建立画面", title:"一张图看懂：AI、大模型与模型",
+      body:`
+        <div class="concept-map">
+          <div class="concept-card reveal" style="--i:0"><span class="card-number">AI</span><h2>人工智能</h2><p>一个总称：让电脑能够理解、判断和生成内容的方法。</p><div class="concept-formal">Artificial Intelligence</div></div>
+          <div class="concept-card reveal" style="--i:1"><span class="card-number">LLM</span><h2>大语言模型</h2><p>可以理解成 AI 的“语言大脑”，它学习了大量语言规律。</p><div class="concept-formal">Large Language Model</div></div>
+          <div class="concept-card reveal" style="--i:2"><span class="card-number">MODEL</span><h2>模型</h2><p>不同版本的 AI 大脑。第一次上课先使用默认选项，不需要研究参数。</p><div class="concept-formal">新手原则：默认即可</div></div>
+        </div>
+        <div class="lead-band reveal" style="--i:3">生活类比：AI 是整个行业，大模型是“大脑类型”，模型是你当前选择的具体大脑。</div>`
+    },
+    {
+      module:"概念扫盲", color:"#155eef", kicker:"三个高频词", title:"Token、提示词、上下文分别是什么",
+      body:`
+        <div class="three-terms">
+          <div class="term-block reveal" style="--i:0"><h2>Token</h2><strong>AI 阅读文字的小片段</strong><p>它不完全等于汉字数。新手阶段知道“内容越多，AI 要读的东西越多”即可。</p></div>
+          <div class="term-block reveal" style="--i:1"><h2>提示词</h2><strong>你交代给 AI 的任务说明</strong><p>说清楚要做什么、参考什么、交付什么，结果就更稳定。</p></div>
+          <div class="term-block reveal" style="--i:2"><h2>上下文</h2><strong>AI 这次工作时能看到的背景</strong><p>你的介绍、样本、文件和前面对话，都可能成为本次上下文。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:3">今天不计算 Token，不研究参数。只练习：把背景和任务交代清楚。</div>`
+    },
+    {
+      module:"概念扫盲", color:"#155eef", kicker:"关键区别", title:"聊天 AI 回答问题，Agent 推进任务",
+      body:`
+        <div class="compare-grid">
+          <div class="compare-panel reveal" style="--i:0"><span class="small-label">聊天 AI</span><h2>回答问题</h2><p>你问一句，它答一句。资料整理、文件保存和下一步通常要你自己完成。</p></div>
+          <div class="compare-middle reveal" style="--i:1">从“问问题”<br>到“交工作”</div>
+          <div class="compare-panel accent reveal" style="--i:2"><span class="small-label">Agent</span><h2>完成任务</h2><p>它围绕目标读取资料、安排步骤、使用工具，并交付可以检查的结果。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:3">WorkBuddy 是桌面 Agent 工作台。今天把它当成一位需要你认真交代工作的新人同事。</div>`
+    },
+    {
+      module:"概念扫盲", color:"#155eef", kicker:"听懂即可", title:"Agent 完成工作的五步循环",
+      body:`
+        <div class="loop-row">
+          <div class="loop-step reveal" style="--i:0"><b>01</b><strong>听目标</strong><span>知道最后要得到什么。</span></div>
+          <div class="loop-step reveal" style="--i:1"><b>02</b><strong>读资料</strong><span>查看你允许它使用的背景。</span></div>
+          <div class="loop-step reveal" style="--i:2"><b>03</b><strong>做计划</strong><span>把任务拆成几个步骤。</span></div>
+          <div class="loop-step reveal" style="--i:3"><b>04</b><strong>去执行</strong><span>生成内容或操作文件。</span></div>
+          <div class="loop-step reveal" style="--i:4"><b>05</b><strong>交结果</strong><span>让你检查、修改和保存。</span></div>
+        </div>
+        <div class="lead-band reveal" style="--i:5">新手只需要负责三件事：把目标说清楚、给对资料、检查最后结果。</div>`
+    },
+    {
+      type:"section", module:"安装与第一次成功", color:"#0b9bd7", kicker:"模块一",
+      title:"先让每个人进入可操作状态",
+      body:sectionBody("01","先安装，再谈使用","下载、安装、登录和找到文件，对电脑基础薄弱的学员都是正式学习内容。老师不会把这部分当作“课前自己完成”。","进入 WorkBuddy 首页，并完成第一个小任务")
+    },
+    {
+      module:"安装与第一次成功", color:"#0b9bd7", kicker:"下载前检查", title:"开始下载前，只确认三件事",
+      body:`
+        <div class="check-grid">
+          <div class="check-card reveal" style="--i:0"><span class="check-mark">✓</span><div><b>知道自己的电脑系统</b><span>Mac 还是 Windows，不确定就举手。</span></div></div>
+          <div class="check-card reveal" style="--i:1"><span class="check-mark">✓</span><div><b>网络可以正常打开网页</b><span>建议准备手机热点作为备用。</span></div></div>
+          <div class="check-card reveal" style="--i:2"><span class="check-mark">✓</span><div><b>微信可以扫码登录</b><span>手机保持在身边，确认微信可用。</span></div></div>
+          <div class="check-card reveal" style="--i:3"><span class="check-mark">✓</span><div><b>带好充电器</b><span>安装和实操期间不要让电脑休眠断电。</span></div></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">官方下载入口：codebuddy.cn/workbuddy　｜　不要从陌生网盘下载安装包。</div>`
+    },
+    {
+      type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"Mac 安装", title:"Mac：把 WorkBuddy 拖进“应用程序”",
+      body:`
+        <div class="image-layout">
+          <figure class="shot reveal" style="--i:0"><div class="shot-frame"><img src="images/mac-image-16.2oor8hng.webp" alt="Mac 安装 WorkBuddy"></div><figcaption>看到这个窗口后，把左侧图标拖到右侧 Applications。</figcaption></figure>
+          <div class="steps-panel">
+            <div class="step-card reveal" style="--i:1"><b>1. 找到下载文件</b><span>浏览器右上角或“下载”文件夹。</span></div>
+            <div class="step-card reveal" style="--i:2"><b>2. 双击安装包</b><span>等待出现拖动安装窗口。</span></div>
+            <div class="step-card reveal" style="--i:3"><b>3. 拖进应用程序</b><span>完成后从“应用程序”打开 WorkBuddy。</span></div>
+          </div>
+        </div>${actionBar("慢速演示拖动过程","跟着完成安装","在应用程序里看到 WorkBuddy")}`
+    },
+    {
+      type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"Windows 安装", title:"Windows：同意协议，按向导完成安装",
+      body:`
+        <div class="image-layout">
+          <figure class="shot reveal" style="--i:0"><div class="shot-frame"><img src="images/win-image-2.nX8V0i5W.webp" alt="Windows 安装 WorkBuddy"></div><figcaption>勾选协议后点击“下一步”，安装位置使用默认即可。</figcaption></figure>
+          <div class="steps-panel">
+            <div class="step-card reveal" style="--i:1"><b>1. 双击安装文件</b><span>如果弹出确认窗口，选择允许安装。</span></div>
+            <div class="step-card reveal" style="--i:2"><b>2. 使用默认设置</b><span>不需要修改路径和高级选项。</span></div>
+            <div class="step-card reveal" style="--i:3"><b>3. 点击完成</b><span>桌面或开始菜单中找到 WorkBuddy。</span></div>
+          </div>
+        </div>${actionBar("按默认选项完成一遍","跟着点击下一步","成功打开 WorkBuddy")}`
+    },
+    {
+      type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"登录", title:"打开 WorkBuddy，用微信完成登录",
+      body:`
+        <div class="image-layout equal">
+          <figure class="shot reveal" style="--i:0"><div class="shot-frame"><img src="images/mac-image-20.CSF6dln-.webp" alt="WorkBuddy 登录页面"></div><figcaption>登录时使用自己的微信扫码，个人学员选择个人登录。</figcaption></figure>
+          <div class="steps-panel">
+            <div class="step-card reveal" style="--i:1"><b>手机微信扫码</b><span>扫码后在手机上确认登录。</span></div>
+            <div class="step-card reveal" style="--i:2"><b>选择个人登录</b><span>没有企业账号时，不要选择企业登录。</span></div>
+            <div class="step-card reveal" style="--i:3"><b>等待进入首页</b><span>看到左侧导航和中间输入框即可。</span></div>
+          </div>
+        </div>${actionBar("展示扫码与登录选择","完成自己的账号登录","看到 WorkBuddy 首页")}`
+    },
+    {
+      type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"认识界面", title:"先只认识三块区域",
+      body:`
+        <div class="image-layout">
+          <figure class="shot reveal" style="--i:0"><div class="shot-frame"><img src="images/quickstart-1.DGnw1yR0.webp" alt="WorkBuddy 首页三块区域"></div><figcaption>左侧找任务，中间交代工作，右侧查看产物。</figcaption></figure>
+          <div class="steps-panel">
+            <div class="step-card reveal" style="--i:1"><b>左侧：导航与任务</b><span>今天只使用“新建任务”和历史任务。</span></div>
+            <div class="step-card reveal" style="--i:2"><b>中间：任务输入区</b><span>在这里复制提示词、补充要求和继续修改。</span></div>
+            <div class="step-card reveal" style="--i:3"><b>右侧：任务产物区</b><span>查看生成的文件、内容和执行结果。</span></div>
+          </div>
+        </div>`
+    },
+    {
+      module:"安装与第一次成功", color:"#0b9bd7", kicker:"安装验收", title:"安装完成，只检查这四项",
+      body:`
+        <div class="check-grid">
+          <div class="check-card reveal" style="--i:0"><span class="check-mark">1</span><div><b>WorkBuddy 能正常打开</b><span>没有停在安装窗口或报错页面。</span></div></div>
+          <div class="check-card reveal" style="--i:1"><span class="check-mark">2</span><div><b>已经登录自己的账号</b><span>左下角能看到个人头像。</span></div></div>
+          <div class="check-card reveal" style="--i:2"><span class="check-mark">3</span><div><b>能找到“新建任务”</b><span>左侧第一项就是今天的入口。</span></div></div>
+          <div class="check-card reveal" style="--i:3"><span class="check-mark">4</span><div><b>能找到任务输入框</b><span>中间下方可以输入文字并发送。</span></div></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">完成后在群里回复：已进入首页。未完成的学员由小郭同学协助。</div>`
+    },
+    {
+      type:"prompt", module:"安装与第一次成功", color:"#0b9bd7", kicker:"第一次成功", title:"第一个小任务：建立课堂文件夹",
+      body:promptBody({
+        guide:"先做一件很小的事", note:"不要急着写内容。先让 WorkBuddy 建立一套所有人都相同的课堂文件夹。", output:"“我的 AI 工作助理”文件夹", label:"课堂标准提示词 01",
+        text:`请在桌面创建一个名为“我的 AI 工作助理”的文件夹，并在里面建立以下 5 个子文件夹：
+
+01_安装资料
+02_个人表达说明书
+03_个人工作画像
+04_长期联系案例
+05_课后练习
+
+完成后请告诉我：文件夹创建在哪里，以及一共创建了几个子文件夹。`
+      }) + actionBar("复制并发送提示词","在自己的电脑执行","桌面出现 5 个子文件夹")
+    },
+    {
+      module:"安装与第一次成功", color:"#0b9bd7", kicker:"停一下", title:"四项全部通过，再进入下一步",
+      body:`
+        <div class="check-grid">
+          <div class="check-card reveal" style="--i:0"><span class="check-mark">✓</span><div><b>已经进入首页</b><span>能看到导航、输入框和结果区域。</span></div></div>
+          <div class="check-card reveal" style="--i:1"><span class="check-mark">✓</span><div><b>成功发送过一次任务</b><span>知道发送按钮在哪里。</span></div></div>
+          <div class="check-card reveal" style="--i:2"><span class="check-mark">✓</span><div><b>课堂文件夹已创建</b><span>桌面存在“我的 AI 工作助理”。</span></div></div>
+          <div class="check-card reveal" style="--i:3"><span class="check-mark">✓</span><div><b>知道去哪里看结果</b><span>能找到右侧产物和生成文件。</span></div></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">没有完成也不用着急：先使用老师提供的预制文件继续，小郭同学课后再单独排查。</div>`
+    },
+    {
+      type:"section", module:"个人表达", color:"#f59e0b", kicker:"模块二",
+      title:"先让 AI 学会像你说话",
+      body:sectionBody("02","生成《个人表达风格说明书》","AI 写得不像你，通常不是模型不够好，而是它没有见过你的真实表达。","一份可保存、可继续修改的个人表达说明书")
+    },
+    {
+      module:"个人表达", color:"#f59e0b", kicker:"为什么先做风格书", title:"AI 不认识你，就只能写成“平均答案”",
+      body:`
+        <div class="compare-grid">
+          <div class="compare-panel reveal" style="--i:0"><span class="small-label">没有个人资料</span><h2>像模板</h2><p>语言正确，但语气、节奏和观点都不像你本人。</p></div>
+          <div class="compare-middle reveal" style="--i:1">加入你的<br>真实样本</div>
+          <div class="compare-panel accent reveal" style="--i:2"><span class="small-label">有风格说明书</span><h2>更像你</h2><p>AI 知道你是谁、面对谁、喜欢怎么说，以及哪些表达不要出现。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:3">《个人表达风格说明书》不是一次作业，而是以后所有内容和沟通任务的共同底稿。</div>`
+    },
+    {
+      module:"个人表达", color:"#f59e0b", kicker:"准备资料", title:"准备三类样本，不需要很多",
+      body:`
+        <div class="sample-grid">
+          <div class="sample-card reveal" style="--i:0"><h2>一段自我介绍</h2><p>你是谁、做什么、主要面对什么人。没有现成文字，可以直接口述。</p></div>
+          <div class="sample-card reveal" style="--i:1"><h2>3 条真实表达</h2><p>朋友圈、微信消息、工作文字或你喜欢的一段内容。</p></div>
+          <div class="sample-card reveal" style="--i:2"><h2>一份表达偏好</h2><p>希望给人什么感觉，以及明确不喜欢哪些词和语气。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:3">没有样本也能继续：先回答课堂问卷，课后再逐步补充真实表达。</div>`
+    },
+    {
+      type:"prompt", module:"个人表达", color:"#f59e0b", kicker:"课堂标准提示词", title:"复制提示词，生成《个人表达风格说明书》",
+      body:promptBody({
+        guide:"把括号内容换成自己", note:"如果暂时答不上来，可以写“不确定”，让 WorkBuddy 用简单问题继续询问。", output:"个人表达风格说明书.md", label:"课堂标准提示词 02",
+        text:`我第一次使用 WorkBuddy。请通过下面的信息，帮我生成《个人表达风格说明书》。
+
+我的职业或身份：【填写】
+我平时主要面对或服务的人：【填写】
+我希望给别人留下的印象：【填写】
+我平时说话更接近：正式 / 自然 / 口语化 / 幽默 / 其他【填写】
+我喜欢的表达方式：【填写】
+我不喜欢出现的词、语气或写法：【填写】
+我经常需要写的内容：【填写】
+我希望 AI 帮我完成的工作：【填写】
+
+如果信息不足，请一次只问我一个简单问题，最多问 5 个。
+
+最后请输出：
+1. 我的身份与对象
+2. 我的语言特点
+3. 我常用的内容结构
+4. 我希望给人的感受
+5. 我应该避免的表达
+6. 后续 AI 写作要遵守的 6 条规则
+7. 一份 100 字以内的“我的表达风格摘要”
+
+请用清楚、自然、容易修改的中文输出，不要夸大或替我编造经历。`
+      }) + actionBar("填写一份示例并发送","替换括号内容后发送","出现 7 个完整部分")
+    },
+    {
+      module:"个人表达", color:"#f59e0b", kicker:"检查结果", title:"风格说明书先检查四件事",
+      body:`
+        <div class="review-list">
+          <div class="review-item reveal" style="--i:0"><b>身份写对了吗？</b><p>职业、角色和主要服务对象没有被 AI 猜错。</p></div>
+          <div class="review-item reveal" style="--i:1"><b>语气像你吗？</b><p>读起来像你平时会说的话，而不是培训模板。</p></div>
+          <div class="review-item reveal" style="--i:2"><b>禁区写清楚了吗？</b><p>不喜欢的词、夸张表达和营销语气已经列出。</p></div>
+          <div class="review-item reveal" style="--i:3"><b>规则能执行吗？</b><p>每条规则具体、简单，下一次任务能够直接使用。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">不满意时只补一句：“第几条不准确，请根据我的补充重新修改。”不用重新开任务。</div>`
+    },
+    {
+      module:"个人表达", color:"#f59e0b", kicker:"保存成果", title:"保存说明书，后续任务都先读它",
+      body:`
+        <div class="save-layout">
+          <div class="save-panel reveal" style="--i:0"><h2>保存到哪里</h2><ol><li>打开“我的 AI 工作助理”</li><li>进入“02_个人表达说明书”</li><li>文件命名：个人表达风格说明书.md</li></ol></div>
+          <div class="save-panel reveal" style="--i:1"><h2>以后怎么使用</h2><ol><li>开始写作或沟通任务</li><li>先让 WorkBuddy 读取说明书</li><li>生成后再对照说明书检查</li></ol></div>
+        </div>
+        <div class="lead-band reveal" style="--i:2">完成后在群里回复：风格书完成。</div>`
+    },
+    {
+      type:"section", module:"认识你", color:"#0c8a70", kicker:"模块三",
+      title:"再让 AI 知道你是谁",
+      body:sectionBody("03","让 WorkBuddy 认识我","表达风格解决“怎么说”，个人工作画像解决“我是谁、面对谁、需要做什么”。","一份准确的《我的个人工作画像》")
+    },
+    {
+      module:"认识你", color:"#0c8a70", kicker:"先写五句话", title:"不用写简历，只回答五个问题",
+      body:`
+        <div class="worksheet">
+          <div class="worksheet-row reveal" style="--i:0"><b>1. 我是谁</b><span>我的职业、身份或当前角色</span></div>
+          <div class="worksheet-row reveal" style="--i:1"><b>2. 我主要面对谁</b><span>客户、同事、学员、家人或自己</span></div>
+          <div class="worksheet-row reveal" style="--i:2"><b>3. 我最常做什么</b><span>每天或每周重复出现的工作</span></div>
+          <div class="worksheet-row reveal" style="--i:3"><b>4. 我最想解决什么</b><span>现在最耗时间或最容易拖延的事情</span></div>
+          <div class="worksheet-row wide reveal" style="--i:4"><b>5. AI 帮我时要遵守什么</b><span>事实边界、语气、格式，以及信息不足时先问我</span></div>
+        </div>`
+    },
+    {
+      type:"prompt", module:"认识你", color:"#0c8a70", kicker:"课堂标准提示词", title:"让 WorkBuddy 生成《我的个人工作画像》",
+      body:promptBody({
+        guide:"先读取风格说明书", note:"这一步不是重新介绍表达风格，而是补充你的工作、对象和需求。", output:"我的个人工作画像.md", label:"课堂标准提示词 03",
+        text:`请先读取我刚才保存的《个人表达风格说明书》，再根据下面 5 句话认识我：
+
+1. 我是谁：【填写】
+2. 我主要面对或服务谁：【填写】
+3. 我每天或每周最常做的事情：【填写】
+4. 我现在最想让 AI 帮我解决的问题：【填写】
+5. AI 帮我工作时必须遵守的边界：【填写】
+
+请生成《我的个人工作画像》，包括：
+1. 我的身份与主要对象
+2. 我的高频工作
+3. 我目前最需要 AI 帮助的三件事
+4. 适合先从哪些简单任务开始
+5. 信息不足时应该怎样向我提问
+6. 每次交付前应该检查什么
+
+不要夸大我的能力，不要替我补写不存在的经历。最后再用 80 字总结：你认为你接下来应该怎样协助我。`
+      }) + actionBar("演示如何引用风格书","填写 5 句话并发送","出现 6 部分个人画像")
+    },
+    {
+      module:"认识你", color:"#0c8a70", kicker:"核对并保存", title:"确认 AI 真的认识你，而不是礼貌地夸你",
+      body:`
+        <div class="review-list">
+          <div class="review-item reveal" style="--i:0"><b>事实准确</b><p>职业、对象和工作内容都来自你的真实回答。</p></div>
+          <div class="review-item reveal" style="--i:1"><b>没有过度包装</b><p>删除“行业专家、资深导师”等未经确认的描述。</p></div>
+          <div class="review-item reveal" style="--i:2"><b>建议足够简单</b><p>最先做的任务应该是你今天就能完成的小事。</p></div>
+          <div class="review-item reveal" style="--i:3"><b>边界清楚</b><p>不知道时先问，不编造数据，不替你做最终判断。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">保存到“03_个人工作画像／我的个人工作画像.md”，然后在群里回复：AI 已认识我。</div>`
+    },
+    {
+      module:"认识你", color:"#0c8a70", kicker:"休息与补齐", title:"休息 10 分钟，助教完成掉队补齐",
+      body:`
+        <div class="rule-grid">
+          <div class="rule-main reveal" style="--i:0"><strong>现在不增加新知识。</strong><p>已经完成的学员保存文件、喝水休息；还没有完成的学员优先补齐风格说明书和个人画像。</p></div>
+          <div class="rule-list">
+            <div class="rule-item reveal" style="--i:1"><b>A</b><span>安装问题：由小郭同学集中处理。</span></div>
+            <div class="rule-item reveal" style="--i:2"><b>B</b><span>不会填写：使用课堂简化问卷。</span></div>
+            <div class="rule-item reveal" style="--i:3"><b>C</b><span>生成失败：直接使用老师预制示例继续。</span></div>
+            <div class="rule-item reveal" style="--i:4"><b>D</b><span>已经完成：检查文件是否保存到正确文件夹。</span></div>
+          </div>
+        </div>`
+    },
+    {
+      type:"section", module:"第一个流程", color:"#155eef", kicker:"模块四",
+      title:"只跑通一个长期联系案例",
+      body:sectionBody("04","从一份案例，到一条可发送的表达","保险行业把有节奏地联系和服务客户叫“定联”。普通学员可以把它理解为：不打扰地恢复一段重要联系。","关系分析、联系表达和下一次行动")
+    },
+    {
+      module:"第一个流程", color:"#155eef", kicker:"课堂统一案例", title:"两个月没有联系，怎样自然地重新开口",
+      body:`
+        <div class="case-layout">
+          <div class="case-person reveal" style="--i:0"><span class="case-label">课堂对象 A</span><h2>42 岁女性企业主</h2><p>从事儿童旅游项目，有一个十多岁的女儿。之前聊过养老和教育，但没有深入。</p></div>
+          <div class="case-facts">
+            <div class="case-fact reveal" style="--i:1"><b>关系基础</b><span>认识一段时间，已经有基本信任。</span></div>
+            <div class="case-fact reveal" style="--i:2"><b>当前状态</b><span>最近一个月没有联系，也没有新的沟通记录。</span></div>
+            <div class="case-fact reveal" style="--i:3"><b>本次目标</b><span>先恢复自然联系，了解近况，不急着谈产品。</span></div>
+            <div class="case-fact reveal" style="--i:4"><b>沟通边界</b><span>不虚构关心、不制造焦虑、不替对方下结论。</span></div>
+          </div>
+        </div>
+        <div class="lead-band reveal" style="--i:5">全班先使用同一个案例。跑通之后，课后再换成自己的真实场景。</div>`
+    },
+    {
+      module:"第一个流程", color:"#155eef", kicker:"四格任务卡", title:"第一次下任务，只说清四件事",
+      body:`
+        <div class="task-grid">
+          <div class="task-card reveal" style="--i:0"><span class="card-number">01</span><h2>对象是谁</h2><p>42 岁女性企业主，之前聊过养老和教育。</p></div>
+          <div class="task-card reveal" style="--i:1"><span class="card-number">02</span><h2>现在怎样</h2><p>一个月没有联系，近期情况不清楚。</p></div>
+          <div class="task-card reveal" style="--i:2"><span class="card-number">03</span><h2>这次要什么</h2><p>恢复自然联系，了解近况，找到下一次沟通机会。</p></div>
+          <div class="task-card reveal" style="--i:3"><span class="card-number">04</span><h2>不能做什么</h2><p>不直接推产品，不假装熟悉，不编造客户需求。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">目标不是一次成交，而是完成一次自然、尊重、有下一步的联系。</div>`
+    },
+    {
+      type:"prompt", module:"第一个流程", color:"#155eef", kicker:"课堂标准提示词", title:"复制提示词，跑通第一次长期联系／定联",
+      body:promptBody({
+        guide:"全班使用同一案例", note:"先跑通，再替换。不要在课堂上临时使用复杂的真实客户资料。", output:"关系分析 + 3 条表达 + 下一步计划", label:"课堂标准提示词 04",
+        text:`请先读取《个人表达风格说明书》和《我的个人工作画像》，再完成下面这次长期联系任务。
+
+【对象】
+42 岁女性企业主，从事儿童旅游项目，有一个十多岁的女儿。
+
+【关系与现状】
+之前聊过养老和教育，但没有深入。已经一个月没有联系，近期情况不清楚。
+
+【本次目标】
+先恢复自然联系，了解近况，不急着谈产品。
+
+【沟通边界】
+不虚构关心，不制造焦虑，不直接推产品，不替对方下结论。
+
+请输出：
+1. 已知事实、未知信息和需要确认的问题
+2. 本次联系最合适的一个小目标
+3. 三种微信开场：轻松问候型、提供价值型、自然探询型
+4. 对方可能出现的三种回应，以及我可以怎样继续
+5. 本次不建议谈的内容
+6. 下一步行动和建议的下次联系时间
+
+每条微信表达控制在 80 字以内，语言自然、尊重、有回复空间。`
+      }) + actionBar("发送统一案例","复制并发送提示词","出现 6 部分完整结果")
+    },
+    {
+      module:"第一个流程", color:"#155eef", kicker:"选择而不是全用", title:"从三个表达中，只选择最像你的一条",
+      body:`
+        <div class="expression-grid">
+          <div class="expression-card reveal" style="--i:0"><b>方案 A</b><h2>轻松问候型</h2><p>适合关系比较熟、只是有一段时间没有联系的对象。</p></div>
+          <div class="expression-card active reveal" style="--i:1"><b>方案 B</b><h2>提供价值型</h2><p>先分享一个与对方工作或家庭有关的信息，再自然询问近况。</p></div>
+          <div class="expression-card reveal" style="--i:2"><b>方案 C</b><h2>自然探询型</h2><p>适合对方最近有明确事件或变化，可以从真实话题切入。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:3">不要把三条都发出去。选择一条，再告诉 WorkBuddy：“保留方向，改得更像我的微信表达。”</div>`
+    },
+    {
+      module:"第一个流程", color:"#155eef", kicker:"修改与保存", title:"最后一步：改成能发的话，并留下下一次行动",
+      body:`
+        <div class="save-layout">
+          <div class="save-panel reveal" style="--i:0"><h2>把表达改到能用</h2><ol><li>删除不像自己会说的话</li><li>控制在 80 字以内</li><li>只保留一个自然问题</li><li>确认没有推销感和假设</li></ol></div>
+          <div class="save-panel reveal" style="--i:1"><h2>把结果保存下来</h2><ol><li>保存到“04_长期联系案例”</li><li>记录本次联系目标</li><li>写下建议联系时间</li><li>预留实际反馈的位置</li></ol></div>
+        </div>
+        <div class="lead-band reveal" style="--i:2">完成后在群里回复：第一个流程跑通。</div>`
+    },
+    {
+      module:"收束", color:"#f59e0b", kicker:"现场验收", title:"今天每个人都应该带走四份成果",
+      body:`
+        <div class="outcome-grid">
+          <div class="result-card reveal" style="--i:0"><span class="card-number">01</span><h2>课堂文件夹</h2><p>我的 AI 工作助理／5 个统一子文件夹。</p></div>
+          <div class="result-card reveal" style="--i:1"><span class="card-number">02</span><h2>风格说明书</h2><p>个人表达风格说明书.md</p></div>
+          <div class="result-card reveal" style="--i:2"><span class="card-number">03</span><h2>个人工作画像</h2><p>我的个人工作画像.md</p></div>
+          <div class="result-card reveal" style="--i:3"><span class="card-number">04</span><h2>联系案例</h2><p>一条可修改表达和下一次行动计划。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">没有四份文件，就不算真正完成；先补齐成果，再学习更多功能。</div>`
+    },
+    {
+      module:"收束", color:"#f59e0b", kicker:"课后陪跑", title:"课后 7 天，每天只做一个小动作",
+      body:`
+        <div class="day-grid">
+          <div class="day-card reveal" style="--i:0"><b>DAY 1</b><strong>重新打开</strong><span>找到课堂任务和文件夹。</span></div>
+          <div class="day-card reveal" style="--i:1"><b>DAY 2</b><strong>补一条样本</strong><span>加入一条真实表达。</span></div>
+          <div class="day-card reveal" style="--i:2"><b>DAY 3</b><strong>更新风格书</strong><span>修改一条不准确规则。</span></div>
+          <div class="day-card reveal" style="--i:3"><b>DAY 4</b><strong>再跑案例</strong><span>重新做课堂定联案例。</span></div>
+          <div class="day-card reveal" style="--i:4"><b>DAY 5</b><strong>换真实场景</strong><span>去掉姓名和联系方式。</span></div>
+          <div class="day-card reveal" style="--i:5"><b>DAY 6</b><strong>继续修改</strong><span>根据反馈补充要求。</span></div>
+          <div class="day-card reveal" style="--i:6"><b>DAY 7</b><strong>提交成果</strong><span>截图并写一句复盘。</span></div>
+        </div>`
+    },
+    {
+      type:"closing", module:"收束", color:"#f59e0b", kicker:"结课",
+      title:"先做成一件事，再逐步建立 AI 工作流",
+      body:`
+        <div class="closing-layout">
+          <div class="reveal" style="--i:0"><h1>你已经完成<br>第一套 AI 工作流程</h1><p>真正的入门，不是记住多少功能，而是回家以后还能打开、找到、修改并继续使用。</p></div>
+          <div class="closing-steps">
+            <div class="closing-step reveal" style="--i:1">装得上：WorkBuddy 已经可以正常使用</div>
+            <div class="closing-step reveal" style="--i:2">像自己：AI 已读取你的表达风格</div>
+            <div class="closing-step reveal" style="--i:3">认得我：个人工作画像已经保存</div>
+            <div class="closing-step reveal" style="--i:4">做成一件事：第一个长期联系流程已跑通</div>
+          </div>
+        </div>`
+    }
+  ];
+
+  const deck = q("#deck");
+  const dots = q("#dots");
+  const thumbGrid = q("#thumbGrid");
+  const total = slides.length;
+  let current = 0;
+
+  function renderSlide(slide, index){
+    const page = String(index + 1).padStart(2,"0");
+    if(slide.type === "cover"){
+      return `<section class="slide cover-slide" data-page="${index + 1}" style="--stage:${slide.color}">${slide.body}</section>`;
+    }
+    const classes = ["slide"];
+    if(slide.type === "section") classes.push("section-slide","dark");
+    if(slide.type === "closing") classes.push("section-slide","dark");
+    if(slide.type === "prompt") classes.push("prompt-slide");
+    if(slide.type === "practice") classes.push("practice-slide");
+    const title = slide.type === "section" || slide.type === "closing" ? "" : `<h1 class="slide-title reveal" style="--i:0">${slide.title}</h1>`;
+    return `
+      <section class="${classes.join(" ")}" data-page="${index + 1}" style="--stage:${slide.color}">
+        <div class="slide-head"><span class="slide-kicker">${slide.kicker || slide.module}</span><span class="slide-page">${page} / ${String(total).padStart(2,"0")}</span></div>
+        ${title}
+        <div class="slide-body">${slide.body}</div>
+      </section>`;
+  }
+
+  deck.innerHTML = slides.map(renderSlide).join("");
+  slides.forEach((slide,index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label",`跳到第 ${index + 1} 页`);
+    dot.addEventListener("click",() => go(index));
+    dots.appendChild(dot);
+
+    const thumb = document.createElement("button");
+    thumb.type = "button";
+    thumb.className = "thumb-item";
+    thumb.innerHTML = `<b>${String(index + 1).padStart(2,"0")} · ${slide.module}</b><span>${slide.title}</span>`;
+    thumb.addEventListener("click",() => { go(index); closeThumbs(); });
+    thumbGrid.appendChild(thumb);
+  });
+
+  const slideNodes = qa(".slide");
+  const dotNodes = qa("#dots button");
+  const thumbNodes = qa(".thumb-item");
+  const jumpInput = q("#jumpInput");
+  const moduleLabel = q("#moduleLabel");
+  const pageLabel = q("#pageLabel");
+  const fullscreenButton = q("#fullscreenButton");
+
+  function go(index, pushHash = true){
+    current = Math.max(0,Math.min(total - 1,index));
+    slideNodes.forEach((node,i) => node.classList.toggle("is-active",i === current));
+    dotNodes.forEach((node,i) => node.classList.toggle("active",i === current));
+    thumbNodes.forEach((node,i) => node.classList.toggle("active",i === current));
+    const slide = slides[current];
+    document.documentElement.style.setProperty("--progress",`${((current + 1) / total) * 100}%`);
+    document.documentElement.style.setProperty("--stage",slide.color);
+    moduleLabel.textContent = slide.module;
+    pageLabel.textContent = `${String(current + 1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
+    jumpInput.value = String(current + 1);
+    if(pushHash) history.replaceState(null,"",`#${current + 1}`);
+  }
+
+  function openThumbs(){
+    q("#thumbBackdrop").hidden = false;
+    q("#thumbPanel").classList.add("open");
+    q("#thumbPanel").setAttribute("aria-hidden","false");
+  }
+
+  function closeThumbs(){
+    q("#thumbBackdrop").hidden = true;
+    q("#thumbPanel").classList.remove("open");
+    q("#thumbPanel").setAttribute("aria-hidden","true");
+  }
+
+  q("#thumbButton").addEventListener("click",openThumbs);
+  q("#thumbClose").addEventListener("click",closeThumbs);
+  q("#thumbBackdrop").addEventListener("click",closeThumbs);
+  q("#jumpButton").addEventListener("click",() => go(Number(jumpInput.value) - 1));
+  jumpInput.addEventListener("keydown",(event) => { if(event.key === "Enter") go(Number(jumpInput.value) - 1); });
+
+  fullscreenButton.addEventListener("click",async () => {
+    if(!document.fullscreenElement){
+      await document.documentElement.requestFullscreen?.();
+    }else{
+      await document.exitFullscreen?.();
+    }
+  });
+
+  document.addEventListener("fullscreenchange",() => {
+    fullscreenButton.textContent = document.fullscreenElement ? "退出全屏" : "全屏";
+  });
+
+  document.addEventListener("keydown",(event) => {
+    if(event.target instanceof HTMLInputElement) return;
+    if(event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") go(current + 1);
+    if(event.key === "ArrowLeft" || event.key === "PageUp") go(current - 1);
+    if(event.key === "Home") go(0);
+    if(event.key === "End") go(total - 1);
+    if(event.key === "Escape"){
+      if(q("#thumbPanel").classList.contains("open")) closeThumbs();
+      else openThumbs();
+    }
+  });
+
+  window.addEventListener("hashchange",() => {
+    const page = Number(location.hash.slice(1));
+    if(Number.isInteger(page) && page >= 1 && page <= total) go(page - 1,false);
+  });
+
+  qa("[data-copy-button]").forEach((button) => {
+    button.addEventListener("click",async () => {
+      const source = q("[data-copy-source]",button.closest(".prompt-box"));
+      const value = source.textContent.trim();
+      let copied = false;
+      try{
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      }catch{
+        const helper = document.createElement("textarea");
+        helper.value = value;
+        helper.setAttribute("readonly","");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        copied = document.execCommand("copy");
+        helper.remove();
+      }
+      button.textContent = copied ? "已复制" : "请手动复制";
+      button.classList.toggle("copied",copied);
+      window.setTimeout(() => { button.textContent = "复制提示词"; button.classList.remove("copied"); },1600);
+    });
+  });
+
+  const start = Number(location.hash.slice(1));
+  go(Number.isInteger(start) && start >= 1 && start <= total ? start - 1 : 0,false);
+})();
