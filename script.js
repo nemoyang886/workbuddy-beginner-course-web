@@ -15,12 +15,21 @@
       <div><b>完成标志</b><span>${done}</span></div>
     </div>`;
 
-  const sectionBody = (number, title, desc, output) => `
+  const sectionBody = (number, title, desc, output, steps = [], bridge = "") => `
     <div class="section-layout">
       <div class="section-number reveal" style="--i:0">${number}</div>
       <div class="section-copy reveal" style="--i:1">
         <h1>${title}</h1>
         <p>${desc}</p>
+        <div class="section-agenda">
+          ${steps.map((step,index) => `
+            <div class="section-agenda-item reveal" style="--i:${index + 2}">
+              <b>${String(index + 1).padStart(2,"0")}</b>
+              <strong>${step.title}</strong>
+              <span>${step.desc}</span>
+            </div>`).join("")}
+        </div>
+        ${bridge ? `<div class="section-bridge reveal" style="--i:${steps.length + 2}">${bridge}</div>` : ""}
         <div class="section-output">本模块完成：${output}</div>
       </div>
     </div>`;
@@ -121,7 +130,11 @@
     {
       type:"section", module:"安装与第一次成功", color:"#0b9bd7", kicker:"模块一",
       title:"先让每个人进入可操作状态",
-      body:sectionBody("01","先安装，再谈使用","下载、安装、登录和找到文件，对电脑基础薄弱的学员都是正式学习内容。老师不会把这部分当作“课前自己完成”。","进入 WorkBuddy 首页，并完成第一个小任务")
+      body:sectionBody("01","先安装，再谈使用","下载、安装、登录和找到文件，对电脑基础薄弱的学员都是正式学习内容。老师不会把这部分当作“课前自己完成”。","进入 WorkBuddy 首页，并完成第一个小任务",[
+        {title:"确认环境",desc:"看清电脑系统、网络和登录方式。"},
+        {title:"完成安装",desc:"Mac 或 Windows 都使用默认选项。"},
+        {title:"第一次成功",desc:"进入首页并创建统一课堂文件夹。"}
+      ],"这一段不比速度，只看每个人能否进入同一个操作起点。")
     },
     {
       module:"安装与第一次成功", color:"#0b9bd7", kicker:"下载前检查", title:"开始下载前，只确认三件事",
@@ -222,7 +235,12 @@
     {
       type:"section", module:"个人表达", color:"#f59e0b", kicker:"模块二",
       title:"先让 AI 学会像你说话",
-      body:sectionBody("02","生成《个人表达风格说明书》","AI 写得不像你，通常不是模型不够好，而是它没有见过你的真实表达。","一份可保存、可继续修改的个人表达说明书")
+      body:sectionBody("02","生成《个人表达风格说明书》","AI 写得不像你，通常不是模型不够好，而是它没有见过你的真实表达。我们先把你的语言习惯变成一份长期可复用的工作底稿。","一份可保存、可继续修改的个人表达说明书",[
+        {title:"提供真实样本",desc:"自我介绍、3 条表达和明确偏好。"},
+        {title:"提炼表达规则",desc:"识别语气、结构、常用表达和禁区。"},
+        {title:"核对是否像你",desc:"删掉套话，纠正 AI 猜错的信息。"},
+        {title:"保存并复用",desc:"以后写内容、做沟通都先读取它。"}
+      ],"它不是一篇漂亮的自我介绍，而是 AI 以后替你表达时必须遵守的说明书。")
     },
     {
       module:"个人表达", color:"#f59e0b", kicker:"为什么先做风格书", title:"AI 不认识你，就只能写成“平均答案”",
@@ -291,12 +309,22 @@
           <div class="save-panel reveal" style="--i:0"><h2>保存到哪里</h2><ol><li>打开“我的 AI 工作助理”</li><li>进入“02_个人表达说明书”</li><li>文件命名：个人表达风格说明书.md</li></ol></div>
           <div class="save-panel reveal" style="--i:1"><h2>以后怎么使用</h2><ol><li>开始写作或沟通任务</li><li>先让 WorkBuddy 读取说明书</li><li>生成后再对照说明书检查</li></ol></div>
         </div>
-        <div class="lead-band reveal" style="--i:2">完成后在群里回复：风格书完成。</div>`
+        <div class="use-strip">
+          <div class="use-item reveal" style="--i:2"><b>写朋友圈前</b><span>先读取说明书，再确定主题和表达角度。</span></div>
+          <div class="use-item reveal" style="--i:3"><b>联系他人前</b><span>让开场、提问和收尾保持你平时的语气。</span></div>
+          <div class="use-item reveal" style="--i:4"><b>修改内容时</b><span>指出哪条规则不准确，只改局部，不必推倒重来。</span></div>
+        </div>
+        <div class="lead-band reveal" style="--i:5">完成后在群里回复：风格书完成。以后任何需要“像你说话”的任务，都先引用这份文件。</div>`
     },
     {
       type:"section", module:"认识你", color:"#0c8a70", kicker:"模块三",
       title:"再让 AI 知道你是谁",
-      body:sectionBody("03","让 WorkBuddy 认识我","表达风格解决“怎么说”，个人工作画像解决“我是谁、面对谁、需要做什么”。","一份准确的《我的个人工作画像》")
+      body:sectionBody("03","让 WorkBuddy 认识我","表达风格解决“怎么说”，个人工作画像解决“我是谁、面对谁、经常做什么，以及 AI 应该怎样协助我”。","一份准确的《我的个人工作画像》",[
+        {title:"说清身份",desc:"职业、角色和当前所处阶段。"},
+        {title:"说清对象",desc:"你主要面对客户、同事、学员或家人。"},
+        {title:"说清高频任务",desc:"找出每天或每周反复出现的工作。"},
+        {title:"说清协作边界",desc:"信息不足先问，事实不清不编造。"}
+      ],"风格说明书让 AI 像你说话；个人工作画像让 AI 知道为什么做、应该先帮你做什么。")
     },
     {
       module:"认识你", color:"#0c8a70", kicker:"先写五句话", title:"不用写简历，只回答五个问题",
@@ -359,7 +387,12 @@
     {
       type:"section", module:"第一个流程", color:"#155eef", kicker:"模块四",
       title:"只跑通一个长期联系案例",
-      body:sectionBody("04","从一份案例，到一条可发送的表达","保险行业把有节奏地联系和服务客户叫“定联”。普通学员可以把它理解为：不打扰地恢复一段重要联系。","关系分析、联系表达和下一次行动")
+      body:sectionBody("04","从一份案例，到一条可发送的表达","保险行业把有节奏地联系和服务客户叫“定联”。普通学员可以把它理解为：基于真实关系，不打扰地恢复一段重要联系。","关系分析、联系表达和下一次行动",[
+        {title:"给对背景",desc:"对象、关系、现状和已知事实。"},
+        {title:"定小目标",desc:"先恢复联系，不急着解决所有问题。"},
+        {title:"生成三种表达",desc:"比较轻松问候、提供价值和自然探询。"},
+        {title:"选一条并记录",desc:"改成能发的话，留下下一次行动。"}
+      ],"课堂只跑一个统一案例：老师做一遍、全班跟一遍、课后再换成自己的场景。")
     },
     {
       module:"第一个流程", color:"#155eef", kicker:"课堂统一案例", title:"两个月没有联系，怎样自然地重新开口",
@@ -432,7 +465,12 @@
           <div class="save-panel reveal" style="--i:0"><h2>把表达改到能用</h2><ol><li>删除不像自己会说的话</li><li>控制在 80 字以内</li><li>只保留一个自然问题</li><li>确认没有推销感和假设</li></ol></div>
           <div class="save-panel reveal" style="--i:1"><h2>把结果保存下来</h2><ol><li>保存到“04_长期联系案例”</li><li>记录本次联系目标</li><li>写下建议联系时间</li><li>预留实际反馈的位置</li></ol></div>
         </div>
-        <div class="lead-band reveal" style="--i:2">完成后在群里回复：第一个流程跑通。</div>`
+        <div class="use-strip compact">
+          <div class="use-item reveal" style="--i:2"><b>发送前读一遍</b><span>这句话像我本人会说的吗？</span></div>
+          <div class="use-item reveal" style="--i:3"><b>只保留一个目标</b><span>先获得自然回复，不同时谈多个话题。</span></div>
+          <div class="use-item reveal" style="--i:4"><b>发送后补记录</b><span>把真实反馈交给 WorkBuddy，再决定下一步。</span></div>
+        </div>
+        <div class="lead-band reveal" style="--i:5">完成后在群里回复：第一个流程跑通。真正的工作流包含“准备、执行、记录、继续”，不只是一段文案。</div>`
     },
     {
       module:"收束", color:"#f59e0b", kicker:"现场验收", title:"今天每个人都应该带走四份成果",
@@ -456,6 +494,11 @@
           <div class="day-card reveal" style="--i:4"><b>DAY 5</b><strong>换真实场景</strong><span>去掉姓名和联系方式。</span></div>
           <div class="day-card reveal" style="--i:5"><b>DAY 6</b><strong>继续修改</strong><span>根据反馈补充要求。</span></div>
           <div class="day-card reveal" style="--i:6"><b>DAY 7</b><strong>提交成果</strong><span>截图并写一句复盘。</span></div>
+        </div>
+        <div class="after-class-grid">
+          <div class="after-class-card reveal" style="--i:7"><b>最低完成线</b><span>至少完成 DAY 1、DAY 3、DAY 4：能重新打开、能更新风格书、能再跑一次案例。</span></div>
+          <div class="after-class-card reveal" style="--i:8"><b>遇到问题怎么问</b><span>发一张截图，加一句“我做到哪一步、现在卡在哪里”，小郭同学可以更快定位。</span></div>
+          <div class="after-class-card reveal" style="--i:9"><b>最终目标</b><span>七天后不依赖课堂，也能自己找到项目、补充资料、继续修改结果。</span></div>
         </div>`
     },
     {
