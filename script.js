@@ -56,9 +56,9 @@
       body:`
         <img class="cover-image" src="images/cover-workbuddy-image2.webp" alt="WorkBuddy 小龙虾 AI 工作流课程主视觉" fetchpriority="high">
         <div class="cover-content">
-          <div class="cover-label reveal" style="--i:0">AI 工作流零基础体验课 · 3 小时实操</div>
+          <div class="cover-label reveal" style="--i:0"><span>AI 工作流零基础体验课</span><b>3 小时实操</b></div>
           <h1 class="cover-title reveal" style="--i:1"><span>零基础上手</span><span>WorkBuddy 小龙虾</span></h1>
-          <p class="cover-subtitle reveal" style="--i:2">完成安装 · 生成个人表达风格说明书 · 让 AI 认识你 · 跑通第一个长期联系工作流</p>
+          <p class="cover-subtitle reveal" style="--i:2"><span>完成安装</span><span>生成个人表达风格说明书</span><span>让 AI 认识你</span><span>跑通第一个长期联系工作流</span></p>
         </div>`
     },
     {
@@ -526,19 +526,21 @@
   function renderSlide(slide, index){
     const page = String(index + 1).padStart(2,"0");
     if(slide.type === "cover"){
-      return `<section class="slide cover-slide" data-page="${index + 1}" style="--stage:${slide.color}">${slide.body}</section>`;
+      return `<section class="slide cover-slide is-immersive" data-page="${index + 1}" style="--stage:${slide.color}"><div class="slide-inner">${slide.body}</div></section>`;
     }
-    const classes = ["slide"];
+    const classes = ["slide",`composition-${["offset","split","wide"][index % 3]}`];
     if(slide.type === "section") classes.push("section-slide","dark");
-    if(slide.type === "closing") classes.push("section-slide","dark");
+    if(slide.type === "closing") classes.push("section-slide","dark","closing-slide");
     if(slide.type === "prompt") classes.push("prompt-slide");
     if(slide.type === "practice") classes.push("practice-slide");
     const title = slide.type === "section" || slide.type === "closing" ? "" : `<h1 class="slide-title reveal" style="--i:0">${slide.title}</h1>`;
     return `
       <section class="${classes.join(" ")}" data-page="${index + 1}" style="--stage:${slide.color}">
-        <div class="slide-head"><span class="slide-kicker">${slide.kicker || slide.module}</span><span class="slide-page">${page} / ${String(total).padStart(2,"0")}</span></div>
-        ${title}
-        <div class="slide-body">${slide.body}</div>
+        <div class="slide-inner">
+          <div class="slide-head"><span class="slide-kicker">${slide.kicker || slide.module}</span><span class="slide-page">${page}<i>/</i>${String(total).padStart(2,"0")}</span></div>
+          ${title}
+          <div class="slide-body">${slide.body}</div>
+        </div>
       </section>`;
   }
 
@@ -553,7 +555,7 @@
     const thumb = document.createElement("button");
     thumb.type = "button";
     thumb.className = "thumb-item";
-    thumb.innerHTML = `<b>${String(index + 1).padStart(2,"0")} · ${slide.module}</b><span>${slide.title}</span>`;
+    thumb.innerHTML = `<b>${String(index + 1).padStart(2,"0")}</b><small>${slide.module}</small><span>${slide.title}</span>`;
     thumb.addEventListener("click",() => { go(index); closeThumbs(); });
     thumbGrid.appendChild(thumb);
   });
