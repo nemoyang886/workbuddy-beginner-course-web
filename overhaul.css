@@ -167,6 +167,12 @@ input:focus-visible{
   max-width:1220px;
 }
 
+.prompt-slide .slide-title{
+  max-width:none;
+  margin-left:0;
+  font-size:49px;
+}
+
 .slide-body{
   min-width:0;
   min-height:0;
@@ -414,6 +420,45 @@ p{
 .result-card h2{
   margin-top:42px;
   font-size:31px;
+}
+
+.guide-card{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+  transition:border-color .2s ease,transform .2s ease;
+}
+
+.guide-grid .guide-card{
+  min-height:360px;
+}
+
+.guide-card:hover{
+  border-color:var(--accent);
+  transform:translateY(-3px);
+}
+
+.guide-card p{
+  line-height:1.65;
+}
+
+.guide-link{
+  justify-content:space-between;
+  gap:24px;
+}
+
+.guide-link a{
+  flex:0 0 auto;
+  padding:8px 13px;
+  border:1px solid #5f7771;
+  border-radius:7px;
+  color:#dffcf4;
+  text-decoration:none;
+}
+
+.guide-link a:hover{
+  border-color:var(--accent);
+  color:var(--accent);
 }
 
 .concept-map{
@@ -821,7 +866,7 @@ figcaption{
 
 .prompt-box{
   display:grid;
-  grid-template-rows:auto minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
   min-width:0;
   min-height:0;
   background:#e7efec;
@@ -866,6 +911,16 @@ figcaption{
   font:600 15px/1.62 "SFMono-Regular",Consolas,"Liberation Mono",monospace;
   white-space:pre-wrap;
   scrollbar-color:#7b918a transparent;
+}
+
+.prompt-scroll-hint{
+  padding:7px 20px 8px;
+  border-top:1px solid #b8c8c3;
+  background:#d7e4e0;
+  color:#51645e;
+  font-size:12px;
+  font-weight:750;
+  text-align:right;
 }
 
 .check-grid,
@@ -1340,6 +1395,10 @@ figcaption{
 }
 
 @media (prefers-reduced-motion:reduce){
+  .guide-card{
+    transition:none;
+  }
+
   .slide,
   .thumb-panel,
   .course-progress span{

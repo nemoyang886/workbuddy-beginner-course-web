@@ -47,6 +47,7 @@
           <button type="button" class="copy-button" data-copy-button>复制提示词</button>
         </div>
         <pre data-copy-source>${escapeHtml(text)}</pre>
+        <div class="prompt-scroll-hint">完整提示词可上下滚动，也可以直接复制</div>
       </div>
     </div>`;
 
@@ -86,14 +87,14 @@
         </div>`
     },
     {
-      module:"概念扫盲", color:"#155eef", kicker:"先建立画面", title:"一张图看懂：AI、大模型与模型",
+      module:"概念扫盲", color:"#155eef", kicker:"先建立画面", title:"一张图看懂：AI、大模型与 AI 工具",
       body:`
         <div class="concept-map">
           <div class="concept-card reveal" style="--i:0"><span class="card-number">AI</span><h2>人工智能</h2><p>一个总称：让电脑能够理解、判断和生成内容的方法。</p><div class="concept-formal">Artificial Intelligence</div></div>
           <div class="concept-card reveal" style="--i:1"><span class="card-number">LLM</span><h2>大语言模型</h2><p>可以理解成 AI 的“语言大脑”，它学习了大量语言规律。</p><div class="concept-formal">Large Language Model</div></div>
-          <div class="concept-card reveal" style="--i:2"><span class="card-number">MODEL</span><h2>模型</h2><p>不同版本的 AI 大脑。第一次上课先使用默认选项，不需要研究参数。</p><div class="concept-formal">新手原则：默认即可</div></div>
+          <div class="concept-card reveal" style="--i:2"><span class="card-number">TOOL</span><h2>AI 工具</h2><p>把模型装进具体产品，让普通人可以对话、处理文件和完成工作。</p><div class="concept-formal">WorkBuddy 就是其中一种</div></div>
         </div>
-        <div class="lead-band reveal" style="--i:3">生活类比：AI 是整个行业，大模型是“大脑类型”，模型是你当前选择的具体大脑。</div>`
+        <div class="lead-band reveal" style="--i:3">生活类比：AI 是整个行业，大模型是“大脑”，AI 工具是让这颗大脑真正干活的工作台。</div>`
     },
     {
       module:"概念扫盲", color:"#155eef", kicker:"三个高频词", title:"Token、提示词、上下文分别是什么",
@@ -125,27 +126,28 @@
           <div class="loop-step reveal" style="--i:3"><b>04</b><strong>去执行</strong><span>生成内容或操作文件。</span></div>
           <div class="loop-step reveal" style="--i:4"><b>05</b><strong>交结果</strong><span>让你检查、修改和保存。</span></div>
         </div>
-        <div class="lead-band reveal" style="--i:5">新手只需要负责三件事：把目标说清楚、给对资料、检查最后结果。</div>`
+        <div class="lead-band reveal" style="--i:5">新手只负责三件事：把目标说清楚、给对资料、检查结果。验收不通过，就指出具体问题，让 Agent 继续修改。</div>`
     },
     {
       type:"section", module:"安装与第一次成功", color:"#0b9bd7", kicker:"模块一",
       title:"先让每个人进入可操作状态",
-      body:sectionBody("01","先安装，再谈使用","下载、安装、登录和找到文件，对电脑基础薄弱的学员都是正式学习内容。老师不会把这部分当作“课前自己完成”。","进入 WorkBuddy 首页，并完成第一个小任务",[
+      body:sectionBody("01","先安装，再谈使用","下载、安装、登录和找到文件，对电脑基础薄弱的学员都是正式学习内容。老师不会把这部分当作“课前自己完成”。","进入 WorkBuddy 首页，并完成第一个安全演练任务",[
         {title:"确认环境",desc:"看清电脑系统、网络和登录方式。"},
         {title:"完成安装",desc:"Mac 或 Windows 都使用默认选项。"},
-        {title:"第一次成功",desc:"进入首页并创建统一课堂文件夹。"}
+        {title:"划定工作范围",desc:"选择独立工作目录，避免误动其他文件。"},
+        {title:"第一次成功",desc:"发送任务、观察执行并验收产物。"}
       ],"这一段不比速度，只看每个人能否进入同一个操作起点。")
     },
     {
-      module:"安装与第一次成功", color:"#0b9bd7", kicker:"下载前检查", title:"开始下载前，只确认三件事",
+      module:"安装与第一次成功", color:"#0b9bd7", kicker:"下载前检查", title:"开始下载前，只确认四件事",
       body:`
         <div class="check-grid">
           <div class="check-card reveal" style="--i:0"><span class="check-mark">✓</span><div><b>知道自己的电脑系统</b><span>Mac 还是 Windows，不确定就举手。</span></div></div>
           <div class="check-card reveal" style="--i:1"><span class="check-mark">✓</span><div><b>网络可以正常打开网页</b><span>建议准备手机热点作为备用。</span></div></div>
-          <div class="check-card reveal" style="--i:2"><span class="check-mark">✓</span><div><b>微信可以扫码登录</b><span>手机保持在身边，确认微信可用。</span></div></div>
-          <div class="check-card reveal" style="--i:3"><span class="check-mark">✓</span><div><b>带好充电器</b><span>安装和实操期间不要让电脑休眠断电。</span></div></div>
+          <div class="check-card reveal" style="--i:2"><span class="check-mark">✓</span><div><b>微信或手机号可以登录</b><span>手机保持在身边，能接收登录确认。</span></div></div>
+          <div class="check-card reveal" style="--i:3"><span class="check-mark">✓</span><div><b>公司电脑先确认权限</b><span>遇到安全限制请咨询 IT，不要绕过管控。</span></div></div>
         </div>
-        <div class="lead-band reveal" style="--i:4">官方下载入口：codebuddy.cn/workbuddy　｜　不要从陌生网盘下载安装包。</div>`
+        <div class="lead-band reveal" style="--i:4">官方下载入口：codebuddy.cn/work　｜　网站会自动识别常见系统，不要从陌生网盘下载安装包。</div>`
     },
     {
       type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"Mac 安装", title:"Mac：把 WorkBuddy 拖进“应用程序”",
@@ -172,12 +174,12 @@
         </div>${actionBar("按默认选项完成一遍","跟着点击下一步","成功打开 WorkBuddy")}`
     },
     {
-      type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"登录", title:"打开 WorkBuddy，用微信完成登录",
+      type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"登录", title:"打开 WorkBuddy，用微信或手机号完成登录",
       body:`
         <div class="image-layout equal">
-          <figure class="shot reveal" style="--i:0"><div class="shot-frame"><img src="images/mac-image-20.CSF6dln-.webp" alt="WorkBuddy 登录页面"></div><figcaption>登录时使用自己的微信扫码，个人学员选择个人登录。</figcaption></figure>
+          <figure class="shot reveal" style="--i:0"><div class="shot-frame"><img src="images/mac-image-20.CSF6dln-.webp" alt="WorkBuddy 登录页面"></div><figcaption>页面跳转到登录入口后，选择微信或手机号完成验证。</figcaption></figure>
           <div class="steps-panel">
-            <div class="step-card reveal" style="--i:1"><b>手机微信扫码</b><span>扫码后在手机上确认登录。</span></div>
+            <div class="step-card reveal" style="--i:1"><b>选择登录方式</b><span>可使用微信扫码，也可使用手机号验证。</span></div>
             <div class="step-card reveal" style="--i:2"><b>选择个人登录</b><span>没有企业账号时，不要选择企业登录。</span></div>
             <div class="step-card reveal" style="--i:3"><b>等待进入首页</b><span>看到左侧导航和中间输入框即可。</span></div>
           </div>
@@ -196,21 +198,22 @@
         </div>`
     },
     {
-      module:"安装与第一次成功", color:"#0b9bd7", kicker:"安装验收", title:"安装完成，只检查这四项",
+      type:"practice", module:"安装与第一次成功", color:"#0b9bd7", kicker:"任务前设置", title:"第一次任务：先选择独立工作目录",
       body:`
-        <div class="check-grid">
-          <div class="check-card reveal" style="--i:0"><span class="check-mark">1</span><div><b>WorkBuddy 能正常打开</b><span>没有停在安装窗口或报错页面。</span></div></div>
-          <div class="check-card reveal" style="--i:1"><span class="check-mark">2</span><div><b>已经登录自己的账号</b><span>左下角能看到个人头像。</span></div></div>
-          <div class="check-card reveal" style="--i:2"><span class="check-mark">3</span><div><b>能找到“新建任务”</b><span>左侧第一项就是今天的入口。</span></div></div>
-          <div class="check-card reveal" style="--i:3"><span class="check-mark">4</span><div><b>能找到任务输入框</b><span>中间下方可以输入文字并发送。</span></div></div>
-        </div>
-        <div class="lead-band reveal" style="--i:4">完成后在群里回复：已进入首页。未完成的学员由小郭同学协助。</div>`
+        <div class="image-layout">
+          <figure class="shot reveal" style="--i:0"><div class="shot-frame"><img src="images/guide-workspace-select.webp" alt="在 WorkBuddy 中选择独立工作目录"></div><figcaption>点击“新建任务”后，先选择或新建“我的 AI 工作助理”目录。</figcaption></figure>
+          <div class="steps-panel">
+            <div class="step-card reveal" style="--i:1"><b>1. 选择工作目录</b><span>在桌面新建“我的 AI 工作助理”，只让本次任务在这里工作。</span></div>
+            <div class="step-card reveal" style="--i:2"><b>2. 模式选“做一做”</b><span>需要创建文件时使用 Craft／做一做；模型保持 Auto 即可。</span></div>
+            <div class="step-card reveal" style="--i:3"><b>3. 权限保持默认</b><span>第一次练习不开放“完全访问”，也不操作当前目录以外的文件。</span></div>
+          </div>
+        </div>${actionBar("演示选择工作目录","建立并选中课堂目录","工作目录入口显示正确名称")}`
     },
     {
       type:"prompt", module:"安装与第一次成功", color:"#0b9bd7", kicker:"第一次成功", title:"第一个小任务：建立课堂文件夹",
       body:promptBody({
-        guide:"先做一件很小的事", note:"不要急着写内容。先让 WorkBuddy 建立一套所有人都相同的课堂文件夹。", output:"“我的 AI 工作助理”文件夹", label:"课堂标准提示词 01",
-        text:`请在桌面创建一个名为“我的 AI 工作助理”的文件夹，并在里面建立以下 5 个子文件夹：
+        guide:"先做一件很小的事", note:"确认当前工作目录是“我的 AI 工作助理”，再发送任务。", output:"5 个课堂子文件夹", label:"课堂标准提示词 01",
+        text:`请只在当前工作目录内建立以下 5 个子文件夹：
 
 01_安装资料
 02_个人表达说明书
@@ -218,17 +221,19 @@
 04_长期联系案例
 05_课后练习
 
-完成后请告诉我：文件夹创建在哪里，以及一共创建了几个子文件夹。`
-      }) + actionBar("复制并发送提示词","在自己的电脑执行","桌面出现 5 个子文件夹")
+不要修改、移动或删除当前工作目录以外的任何文件。
+
+完成后请列出创建结果，并确认一共创建了 5 个子文件夹。`
+      }) + actionBar("发送后观察执行过程","查看右侧产物并打开目录","当前目录出现 5 个子文件夹")
     },
     {
       module:"安装与第一次成功", color:"#0b9bd7", kicker:"停一下", title:"四项全部通过，再进入下一步",
       body:`
         <div class="check-grid">
-          <div class="check-card reveal" style="--i:0"><span class="check-mark">✓</span><div><b>已经进入首页</b><span>能看到导航、输入框和结果区域。</span></div></div>
-          <div class="check-card reveal" style="--i:1"><span class="check-mark">✓</span><div><b>成功发送过一次任务</b><span>知道发送按钮在哪里。</span></div></div>
-          <div class="check-card reveal" style="--i:2"><span class="check-mark">✓</span><div><b>课堂文件夹已创建</b><span>桌面存在“我的 AI 工作助理”。</span></div></div>
-          <div class="check-card reveal" style="--i:3"><span class="check-mark">✓</span><div><b>知道去哪里看结果</b><span>能找到右侧产物和生成文件。</span></div></div>
+          <div class="check-card reveal" style="--i:0"><span class="check-mark">✓</span><div><b>工作目录已经选对</b><span>当前目录是“我的 AI 工作助理”。</span></div></div>
+          <div class="check-card reveal" style="--i:1"><span class="check-mark">✓</span><div><b>模式与模型正确</b><span>使用“做一做／Craft”，模型保持 Auto。</span></div></div>
+          <div class="check-card reveal" style="--i:2"><span class="check-mark">✓</span><div><b>任务成功执行</b><span>看到执行过程，没有操作目录外文件。</span></div></div>
+          <div class="check-card reveal" style="--i:3"><span class="check-mark">✓</span><div><b>产物已经验收</b><span>右侧能看到结果，目录里正好有 5 个子文件夹。</span></div></div>
         </div>
         <div class="lead-band reveal" style="--i:4">没有完成也不用着急：先使用老师提供的预制文件继续，小郭同学课后再单独排查。</div>`
     },
@@ -265,19 +270,25 @@
     {
       type:"prompt", module:"个人表达", color:"#f59e0b", kicker:"课堂标准提示词", title:"复制提示词，生成《个人表达风格说明书》",
       body:promptBody({
-        guide:"把括号内容换成自己", note:"如果暂时答不上来，可以写“不确定”，让 WorkBuddy 用简单问题继续询问。", output:"个人表达风格说明书.md", label:"课堂标准提示词 02",
-        text:`我第一次使用 WorkBuddy。请通过下面的信息，帮我生成《个人表达风格说明书》。
+        guide:"把括号内容换成自己", note:"优先粘贴真实表达；没有样本就写“暂无”，让 WorkBuddy 逐步提问。", output:"个人表达风格说明书.md", label:"课堂标准提示词 02",
+        text:`我第一次使用 WorkBuddy。请根据我提供的信息和真实样本，帮我生成《个人表达风格说明书》。
 
 我的职业或身份：【填写】
 我平时主要面对或服务的人：【填写】
 我希望给别人留下的印象：【填写】
-我平时说话更接近：正式 / 自然 / 口语化 / 幽默 / 其他【填写】
 我喜欢的表达方式：【填写】
 我不喜欢出现的词、语气或写法：【填写】
 我经常需要写的内容：【填写】
-我希望 AI 帮我完成的工作：【填写】
 
-如果信息不足，请一次只问我一个简单问题，最多问 5 个。
+我的真实表达样本：
+样本 1：【粘贴一段自己写过的话，暂无可写“暂无”】
+样本 2：【填写】
+样本 3：【填写】
+
+请遵守三条规则：
+1. 只根据我提供的信息和样本判断，不替我编造经历
+2. 每条风格判断标注依据：来自我的填写、来自真实样本，或“待确认”
+3. 信息不足时一次只问一个简单问题，最多问 5 个
 
 最后请输出：
 1. 我的身份与对象
@@ -288,7 +299,7 @@
 6. 后续 AI 写作要遵守的 6 条规则
 7. 一份 100 字以内的“我的表达风格摘要”
 
-请用清楚、自然、容易修改的中文输出，不要夸大或替我编造经历。`
+请用清楚、自然、容易修改的中文输出。不能确定的内容统一标注“待确认”。`
       }) + actionBar("填写一份示例并发送","替换括号内容后发送","出现 7 个完整部分")
     },
     {
@@ -350,15 +361,16 @@
 5. AI 帮我工作时必须遵守的边界：【填写】
 
 请生成《我的个人工作画像》，包括：
-1. 我的身份与主要对象
-2. 我的高频工作
-3. 我目前最需要 AI 帮助的三件事
-4. 适合先从哪些简单任务开始
-5. 信息不足时应该怎样向我提问
-6. 每次交付前应该检查什么
+1. 我明确提供的事实
+2. 你基于事实做出的推断
+3. 仍需要我确认的问题
+4. 我的高频工作和主要对象
+5. 我目前最需要 AI 帮助的三件事
+6. 适合先从哪些简单任务开始
+7. 每次交付前应该检查什么
 
-不要夸大我的能力，不要替我补写不存在的经历。最后再用 80 字总结：你认为你接下来应该怎样协助我。`
-      }) + actionBar("演示如何引用风格书","填写 5 句话并发送","出现 6 部分个人画像")
+必须把“事实、推断、待确认”分开，不要把推断写成事实。不要夸大我的能力，也不要补写不存在的经历。最后用 80 字总结：你接下来应该怎样协助我。`
+      }) + actionBar("演示如何引用风格书","填写 5 句话并发送","事实、推断、待确认清楚分开")
     },
     {
       module:"认识你", color:"#0c8a70", kicker:"核对并保存", title:"确认 AI 真的认识你，而不是礼貌地夸你",
@@ -445,8 +457,14 @@
 5. 本次不建议谈的内容
 6. 下一步行动和建议的下次联系时间
 
-每条微信表达控制在 80 字以内，语言自然、尊重、有回复空间。`
-      }) + actionBar("发送统一案例","复制并发送提示词","出现 6 部分完整结果")
+验收标准：
+- 已知事实与未知信息必须分开
+- 每条微信表达不超过 80 字，只包含一个联系目标
+- 不新增案例中没有提供的客户信息
+- 语言自然、尊重，并给对方留下回复空间
+
+请把最终结果保存为“04_长期联系案例/课堂定联案例.md”。`
+      }) + actionBar("发送统一案例并观察执行","在右侧预览并核对四条标准","文件保存且 6 部分结果完整")
     },
     {
       module:"第一个流程", color:"#155eef", kicker:"选择而不是全用", title:"从三个表达中，只选择最像你的一条",
@@ -462,8 +480,8 @@
       module:"第一个流程", color:"#155eef", kicker:"修改与保存", title:"最后一步：改成能发的话，并留下下一次行动",
       body:`
         <div class="save-layout">
-          <div class="save-panel reveal" style="--i:0"><h2>把表达改到能用</h2><ol><li>删除不像自己会说的话</li><li>控制在 80 字以内</li><li>只保留一个自然问题</li><li>确认没有推销感和假设</li></ol></div>
-          <div class="save-panel reveal" style="--i:1"><h2>把结果保存下来</h2><ol><li>保存到“04_长期联系案例”</li><li>记录本次联系目标</li><li>写下建议联系时间</li><li>预留实际反馈的位置</li></ol></div>
+          <div class="save-panel reveal" style="--i:0"><h2>在右侧验收产物</h2><ol><li>打开“课堂定联案例.md”</li><li>核对事实与未知信息是否分开</li><li>选择最像自己的一条表达</li><li>不满意就指出具体问题继续修改</li></ol></div>
+          <div class="save-panel reveal" style="--i:1"><h2>为下一次联系留记录</h2><ol><li>保留本次联系目标</li><li>写下建议联系时间</li><li>发送后补充真实反馈</li><li>下次在同一任务里继续</li></ol></div>
         </div>
         <div class="use-strip compact">
           <div class="use-item reveal" style="--i:2"><b>发送前读一遍</b><span>这句话像我本人会说的吗？</span></div>
@@ -482,6 +500,17 @@
           <div class="result-card reveal" style="--i:3"><span class="card-number">04</span><h2>联系案例</h2><p>一条可修改表达和下一次行动计划。</p></div>
         </div>
         <div class="lead-band reveal" style="--i:4">没有四份文件，就不算真正完成；先补齐成果，再学习更多功能。</div>`
+    },
+    {
+      module:"收束", color:"#f59e0b", kicker:"课后查阅", title:"不会的功能，不需要靠记忆硬撑",
+      body:`
+        <div class="outcome-grid guide-grid">
+          <a class="result-card guide-card reveal" style="--i:0" href="https://nemoyang886.github.io/WorkBuddyGuide-Leo/bluebook/%E7%AC%AC%E4%B8%80%E7%AF%87%20%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%EF%BC%9A%E5%85%88%E6%8A%8A%20WorkBuddy%20%E7%94%A8%E8%B5%B7%E6%9D%A5/%E7%AC%AC%202%20%E7%AB%A0%20WorkBuddy%E7%9A%84%E4%B8%8B%E8%BD%BD%E3%80%81%E5%AE%89%E8%A3%85%E3%80%81%E7%99%BB%E5%BD%95%E4%B8%8E%E6%9B%B4%E6%96%B0/" target="_blank" rel="noreferrer"><span class="card-number">第 2 章</span><h2>安装与登录</h2><p>找不到安装包、登录失败或公司电脑受限时，从这里排查。</p></a>
+          <a class="result-card guide-card reveal" style="--i:1" href="https://nemoyang886.github.io/WorkBuddyGuide-Leo/bluebook/%E7%AC%AC%E4%B8%80%E7%AF%87%20%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%EF%BC%9A%E5%85%88%E6%8A%8A%20WorkBuddy%20%E7%94%A8%E8%B5%B7%E6%9D%A5/%E7%AC%AC%203%20%E7%AB%A0%20WorkBuddy%20%E7%9A%84%E4%B8%BB%E7%95%8C%E9%9D%A2%E3%80%81%E4%BB%BB%E5%8A%A1%E4%B8%8E%E5%B7%A5%E4%BD%9C%E5%8C%BA/" target="_blank" rel="noreferrer"><span class="card-number">第 3 章</span><h2>界面与模式</h2><p>复习工作目录、问一问／想一想／做一做和权限边界。</p></a>
+          <a class="result-card guide-card reveal" style="--i:2" href="https://nemoyang886.github.io/WorkBuddyGuide-Leo/bluebook/%E7%AC%AC%E4%B8%80%E7%AF%87%20%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%EF%BC%9A%E5%85%88%E6%8A%8A%20WorkBuddy%20%E7%94%A8%E8%B5%B7%E6%9D%A5/%E7%AC%AC%204%20%E7%AB%A0%20%E5%BF%AB%E9%80%9F%E5%AE%8C%E6%88%90%E7%AC%AC%E4%B8%80%E4%B8%AA%20WorkBuddy%20%E4%BB%BB%E5%8A%A1/" target="_blank" rel="noreferrer"><span class="card-number">第 4 章</span><h2>第一个任务</h2><p>按“选择目录—发送任务—观察执行—验收结果”重新走一遍。</p></a>
+          <a class="result-card guide-card reveal" style="--i:3" href="https://nemoyang886.github.io/WorkBuddyGuide-Leo/leo/#step-4" target="_blank" rel="noreferrer"><span class="card-number">进阶阅读</span><h2>Skill 与自动化</h2><p>先手动稳定完成 2—3 次，再学习如何把重复方法固化。</p></a>
+        </div>
+        <div class="lead-band guide-link reveal" style="--i:4"><span>Leo 的 WorkBuddy 使用说明书</span><a href="https://nemoyang886.github.io/WorkBuddyGuide-Leo/leo/" target="_blank" rel="noreferrer">课后打开教程 →</a></div>`
     },
     {
       module:"收束", color:"#f59e0b", kicker:"课后陪跑", title:"课后 7 天，每天只做一个小动作",
