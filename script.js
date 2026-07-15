@@ -63,70 +63,79 @@
         </div>`
     },
     {
-      module:"概念扫盲", color:"#155eef", kicker:"今天的目标", title:"今天只完成四件事",
+      module:"概念扫盲", color:"#155eef", kicker:"3 小时学习路线", title:"从不会用，到完成一套自己的工作流程",
       body:`
-        <div class="outcome-grid">
-          <div class="outcome-card reveal" style="--i:0"><span class="card-number">01</span><h2>装得上</h2><p>完成下载、安装、登录，进入 WorkBuddy 首页。</p></div>
-          <div class="outcome-card reveal" style="--i:1"><span class="card-number">02</span><h2>像自己</h2><p>生成并保存《个人表达风格说明书》。</p></div>
-          <div class="outcome-card reveal" style="--i:2"><span class="card-number">03</span><h2>认得我</h2><p>让 WorkBuddy 形成准确的个人工作画像。</p></div>
-          <div class="outcome-card reveal" style="--i:3"><span class="card-number">04</span><h2>做成一件事</h2><p>跑通一次长期联系／定联标准案例。</p></div>
+        <div class="learning-route">
+          <div class="route-stage reveal" style="--i:0"><span>0—20 分钟</span><b>先听懂</b><p>认识 AI、大模型、Agent 和 WorkBuddy，不再把它只当聊天软件。</p><em>成果：能说清四个词</em></div>
+          <div class="route-stage reveal" style="--i:1"><span>20—70 分钟</span><b>装好并做一次</b><p>完成安装、登录、选择工作目录，再下达第一个文件任务。</p><em>成果：5 个课堂文件夹</em></div>
+          <div class="route-stage active reveal" style="--i:2"><span>70—130 分钟</span><b>让它认识你</b><p>生成个人表达风格说明书，再补充个人工作画像。</p><em>成果：2 份长期资料</em></div>
+          <div class="route-stage reveal" style="--i:3"><span>130—180 分钟</span><b>跑通一个流程</b><p>全班使用同一案例，完成一次长期联系／定联任务。</p><em>成果：结果文件和下一步</em></div>
         </div>
-        <div class="lead-band reveal" style="--i:4">不追求一次学完所有功能，只保证每个人亲手完成第一套 AI 工作流程。</div>`
+        <div class="route-outcomes reveal" style="--i:4">
+          <div><b>装得上</b><span>能进入首页</span></div><div><b>像自己</b><span>表达有个人风格</span></div><div><b>认得我</b><span>知道你是谁</span></div><div><b>做成事</b><span>交付可用结果</span></div>
+        </div>
+        <div class="lead-band reveal" style="--i:5">今天不用学完所有功能，只要沿着这条路线，把四个看得见的成果留在自己的电脑里。</div>`
     },
     {
-      module:"概念扫盲", color:"#155eef", kicker:"课堂规则", title:"零基础也能跟上的四条约定",
+      module:"概念扫盲", color:"#155eef", kicker:"先找到起点", title:"你现在从哪一步开始，都能跟上",
       body:`
-        <div class="rule-grid">
-          <div class="rule-main reveal" style="--i:0"><strong>不会没关系，先跟着做出结果。</strong><p>电脑速度、打字速度和 AI 基础都不作为评价标准。今天只看四个成果有没有完成。</p></div>
-          <div class="rule-list">
-            <div class="rule-item reveal" style="--i:1"><b>1</b><span>老师演示一遍，再由全班一起操作。</span></div>
-            <div class="rule-item reveal" style="--i:2"><b>2</b><span>看到“停一下”页面，老师不会继续翻页。</span></div>
-            <div class="rule-item reveal" style="--i:3"><b>3</b><span>同一个问题超过 2 分钟，先找小郭同学补齐。</span></div>
-            <div class="rule-item reveal" style="--i:4"><b>4</b><span>提示词直接复制，现场不要求自己从零写。</span></div>
-          </div>
-        </div>`
+        <div class="start-grid">
+          <div class="start-card reveal" style="--i:0"><span>起点 A</span><h2>刚听说 AI</h2><p>还不懂大模型、Token，也很少安装软件。</p><em>今天目标：敢点、敢输入、会检查。</em></div>
+          <div class="start-card active reveal" style="--i:1"><span>起点 B</span><h2>用过聊天 AI</h2><p>会提问和复制文字，但还没让 AI 操作文件。</p><em>今天目标：从“问问题”走到“交任务”。</em></div>
+          <div class="start-card reveal" style="--i:2"><span>起点 C</span><h2>做过单次任务</h2><p>用 AI 写过内容，但每次结果不够稳定。</p><em>今天目标：固定个人背景和验收标准。</em></div>
+          <div class="start-card reveal" style="--i:3"><span>起点 D</span><h2>正在搭工作流</h2><p>已经重复使用提示词，想把做法交给团队。</p><em>今天目标：观察一套可复制的新手流程。</em></div>
+        </div>
+        <div class="class-rhythm reveal" style="--i:4"><div><b>1</b><span>老师先演示</span></div><i>→</i><div><b>2</b><span>全班一起做</span></div><i>→</i><div><b>3</b><span>验收再翻页</span></div><strong>提示词可直接复制；同一问题超过 2 分钟，先找小郭同学补齐。</strong></div>`
     },
     {
       module:"概念扫盲", color:"#155eef", kicker:"先建立画面", title:"一张图看懂：AI、大模型与 AI 工具",
       body:`
-        <div class="concept-map">
-          <div class="concept-card reveal" style="--i:0"><span class="card-number">AI</span><h2>人工智能</h2><p>一个总称：让电脑能够理解、判断和生成内容的方法。</p><div class="concept-formal">Artificial Intelligence</div></div>
-          <div class="concept-card reveal" style="--i:1"><span class="card-number">LLM</span><h2>大语言模型</h2><p>可以理解成 AI 的“语言大脑”，它学习了大量语言规律。</p><div class="concept-formal">Large Language Model</div></div>
-          <div class="concept-card reveal" style="--i:2"><span class="card-number">TOOL</span><h2>AI 工具</h2><p>把模型装进具体产品，让普通人可以对话、处理文件和完成工作。</p><div class="concept-formal">WorkBuddy 就是其中一种</div></div>
+        <div class="concept-map dense">
+          <div class="concept-card reveal" style="--i:0"><span class="card-number">AI｜范围</span><h2>人工智能</h2><p>一个总称，不是某一个软件。</p><ul><li>识别：看懂文字、图片和声音</li><li>理解：判断意图和信息关系</li><li>生成：产出文字、图片和方案</li></ul><div class="concept-formal">今天只学“帮我们工作”的部分</div></div>
+          <div class="concept-card reveal" style="--i:1"><span class="card-number">LLM｜大脑</span><h2>大语言模型</h2><p>负责理解和生成语言的核心能力。</p><ul><li>国内：DeepSeek 等</li><li>海外：GPT、Claude、Gemini 等</li><li>课堂保持 Auto，不比较模型排名</li></ul><div class="concept-formal">换大脑，不等于换工作方法</div></div>
+          <div class="concept-card reveal" style="--i:2"><span class="card-number">TOOL｜工作台</span><h2>AI 工具</h2><p>把模型放进可以操作的产品里。</p><ul><li>对话和阅读资料</li><li>处理文件和执行步骤</li><li>交付可查看、可修改的结果</li></ul><div class="concept-formal">WorkBuddy 是桌面 Agent 工作台</div></div>
         </div>
-        <div class="lead-band reveal" style="--i:3">生活类比：AI 是整个行业，大模型是“大脑”，AI 工具是让这颗大脑真正干活的工作台。</div>`
+        <div class="concept-flow reveal" style="--i:3"><span>你交代任务</span><i>→</i><span>WorkBuddy 组织工作</span><i>→</i><span>大模型理解与生成</span><i>→</i><span>你检查结果</span></div>`
     },
     {
-      module:"概念扫盲", color:"#155eef", kicker:"三个高频词", title:"Token、提示词、上下文分别是什么",
+      module:"概念扫盲", color:"#155eef", kicker:"三个高频词", title:"三个词只记住一条关系：资料 + 任务 = 结果",
       body:`
-        <div class="three-terms">
-          <div class="term-block reveal" style="--i:0"><h2>Token</h2><strong>AI 阅读文字的小片段</strong><p>它不完全等于汉字数。新手阶段知道“内容越多，AI 要读的东西越多”即可。</p></div>
-          <div class="term-block reveal" style="--i:1"><h2>提示词</h2><strong>你交代给 AI 的任务说明</strong><p>说清楚要做什么、参考什么、交付什么，结果就更稳定。</p></div>
-          <div class="term-block reveal" style="--i:2"><h2>上下文</h2><strong>AI 这次工作时能看到的背景</strong><p>你的介绍、样本、文件和前面对话，都可能成为本次上下文。</p></div>
+        <div class="three-terms compact">
+          <div class="term-block reveal" style="--i:0"><h2>Token</h2><strong>AI 阅读内容的小片段</strong><p>不完全等于汉字数。新手只需知道：资料越多，AI 需要阅读和处理的内容越多。</p></div>
+          <div class="term-block reveal" style="--i:1"><h2>提示词</h2><strong>你交代给 AI 的任务说明</strong><p>说清目标、参考资料、输出格式和检查标准，结果才更稳定。</p></div>
+          <div class="term-block reveal" style="--i:2"><h2>上下文</h2><strong>AI 这次工作时能看到的背景</strong><p>你的介绍、样本、文件和前面对话，都会影响它这一次怎么做。</p></div>
         </div>
-        <div class="lead-band reveal" style="--i:3">今天不计算 Token，不研究参数。只练习：把背景和任务交代清楚。</div>`
+        <div class="task-example reveal" style="--i:3">
+          <span class="example-label">同一个任务：帮我整理这份会议记录</span>
+          <div class="example-step"><b>上下文</b><p>这是今天 90 分钟的团队会议记录。</p></div><i>+</i>
+          <div class="example-step"><b>提示词</b><p>提取负责人、任务和截止时间。</p></div><i>=</i>
+          <div class="example-step active"><b>可验收结果</b><p>生成《行动清单.md》，缺失信息标“待确认”。</p></div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">今天不计算 Token，也不研究参数。只练习把资料、任务和验收标准交代清楚。</div>`
     },
     {
       module:"概念扫盲", color:"#155eef", kicker:"关键区别", title:"聊天 AI 回答问题，Agent 推进任务",
       body:`
-        <div class="compare-grid">
-          <div class="compare-panel reveal" style="--i:0"><span class="small-label">聊天 AI</span><h2>回答问题</h2><p>你问一句，它答一句。资料整理、文件保存和下一步通常要你自己完成。</p></div>
+        <div class="compare-grid compact">
+          <div class="compare-panel reveal" style="--i:0"><span class="small-label">聊天 AI</span><h2>给你一段回答</h2><p>你问一句，它答一句。复制、命名、保存和安排下一步，通常仍由你完成。</p></div>
           <div class="compare-middle reveal" style="--i:1">从“问问题”<br>到“交工作”</div>
-          <div class="compare-panel accent reveal" style="--i:2"><span class="small-label">Agent</span><h2>完成任务</h2><p>它围绕目标读取资料、安排步骤、使用工具，并交付可以检查的结果。</p></div>
+          <div class="compare-panel accent reveal" style="--i:2"><span class="small-label">Agent</span><h2>交付一个结果</h2><p>围绕目标读取资料、安排步骤、操作文件，并把产物交给你验收。</p></div>
         </div>
-        <div class="lead-band reveal" style="--i:3">WorkBuddy 是桌面 Agent 工作台。今天把它当成一位需要你认真交代工作的新人同事。</div>`
+        <div class="same-task-board reveal" style="--i:3"><div class="same-task-title"><span>同一个任务</span><b>整理一份会议记录</b></div><div class="same-task-result"><span>聊天 AI</span><p>返回一段摘要；你再复制、命名和保存。</p></div><div class="same-task-result active"><span>WorkBuddy Agent</span><p>读取文件 → 提取行动项 → 创建《行动清单.md》→ 右侧预览。</p></div></div>
+        <div class="lead-band reveal" style="--i:4">WorkBuddy 是桌面 Agent 工作台。把它当成一位需要你认真交代工作、最后由你负责验收的新人同事。</div>`
     },
     {
       module:"概念扫盲", color:"#155eef", kicker:"听懂即可", title:"Agent 完成工作的五步循环",
       body:`
-        <div class="loop-row">
+        <div class="loop-row compact">
           <div class="loop-step reveal" style="--i:0"><b>01</b><strong>听目标</strong><span>知道最后要得到什么。</span></div>
           <div class="loop-step reveal" style="--i:1"><b>02</b><strong>读资料</strong><span>查看你允许它使用的背景。</span></div>
           <div class="loop-step reveal" style="--i:2"><b>03</b><strong>做计划</strong><span>把任务拆成几个步骤。</span></div>
           <div class="loop-step reveal" style="--i:3"><b>04</b><strong>去执行</strong><span>生成内容或操作文件。</span></div>
           <div class="loop-step reveal" style="--i:4"><b>05</b><strong>交结果</strong><span>让你检查、修改和保存。</span></div>
         </div>
-        <div class="lead-band reveal" style="--i:5">新手只负责三件事：把目标说清楚、给对资料、检查结果。验收不通过，就指出具体问题，让 Agent 继续修改。</div>`
+        <div class="responsibility-board reveal" style="--i:5"><div class="responsibility-card"><span>你来输入</span><b>目标、资料、边界</b><p>我要什么？参考什么？哪些不能做？</p></div><div class="responsibility-card active"><span>Agent 执行</span><b>拆步骤、用工具、做文件</b><p>过程可以观察，遇到不确定会继续询问。</p></div><div class="responsibility-card"><span>你来验收</span><b>事实、格式、可用性</b><p>不合格就指出具体问题，在同一任务里继续改。</p></div></div>
+        <div class="lead-band reveal" style="--i:6">正确的使用方式不是“一句话全自动”，而是你负责方向与判断，Agent 负责过程与产物。</div>`
     },
     {
       type:"section", module:"安装与第一次成功", color:"#0b9bd7", kicker:"模块一",
