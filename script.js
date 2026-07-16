@@ -59,22 +59,41 @@
         <div class="cover-content">
           <div class="cover-label reveal" style="--i:0"><span>AI 工作流零基础体验课</span><b>3 小时实操</b></div>
           <h1 class="cover-title reveal" style="--i:1"><span>零基础上手</span><span>WorkBuddy 小龙虾</span></h1>
-          <p class="cover-subtitle reveal" style="--i:2"><span>完成安装</span><span>生成个人表达风格说明书</span><span>让 AI 认识你</span><span>跑通第一个长期联系工作流</span></p>
+          <p class="cover-subtitle reveal" style="--i:2"><span>完成安装</span><span>生成个人表达风格说明书</span><span>让 AI 认识你</span><span>跑通 Excel 定联并连接手机</span></p>
         </div>`
+    },
+    {
+      module:"开场", color:"#155eef", kicker:"真实使用结果", title:"这堂课本身，就是我和 Agent 一起完成的成果",
+      body:`
+        <div class="proof-layout">
+          <div class="proof-statement reveal" style="--i:0">
+            <span>不是功能演示</span>
+            <h2>今天拆开的，是我已经反复使用的方法</h2>
+            <p>我负责目标、判断和最终修改；Agent 负责查资料、拆步骤、处理文件和整理版本。两者配合，才形成可以交付的结果。</p>
+          </div>
+          <div class="proof-metrics">
+            <div class="proof-metric reveal" style="--i:1"><b>40</b><span>页线下 HTML 课件</span><small>从课程结构到逐页验收</small></div>
+            <div class="proof-metric reveal" style="--i:2"><b>6</b><span>份教学与学员资料</span><small>教案、讲稿、手册和练习</small></div>
+            <div class="proof-metric reveal" style="--i:3"><b>27</b><span>章中文使用指南</span><small>把产品操作写成小白教程</small></div>
+            <div class="proof-metric active reveal" style="--i:4"><b>1</b><span>套客户定联工作流</span><small>从 Excel 数据到今日行动</small></div>
+          </div>
+        </div>
+        <div class="proof-chain reveal" style="--i:5"><span>真实资料</span><i>→</i><span>Agent 拆解与执行</span><i>→</i><span>人工审核修改</span><i>→</i><strong>沉淀为可复用资产</strong></div>
+        <div class="lead-band reveal" style="--i:6">你不需要一开始就会搭系统。今天先亲手完成一次，感受 Agent 怎样把“想法”推进成“文件和行动”。</div>`
     },
     {
       module:"概念扫盲", color:"#155eef", kicker:"3 小时学习路线", title:"从不会用，到完成一套自己的工作流程",
       body:`
         <div class="learning-route">
-          <div class="route-stage reveal" style="--i:0"><span>0—20 分钟</span><b>先听懂</b><p>认识 AI、大模型、Agent 和 WorkBuddy，不再把它只当聊天软件。</p><em>成果：能说清四个词</em></div>
-          <div class="route-stage reveal" style="--i:1"><span>20—70 分钟</span><b>装好并做一次</b><p>完成安装、登录、选择工作目录，再下达第一个文件任务。</p><em>成果：5 个课堂文件夹</em></div>
-          <div class="route-stage active reveal" style="--i:2"><span>70—130 分钟</span><b>让它认识你</b><p>生成个人表达风格说明书，再补充个人工作画像。</p><em>成果：2 份长期资料</em></div>
-          <div class="route-stage reveal" style="--i:3"><span>130—180 分钟</span><b>跑通一个流程</b><p>全班使用同一案例，完成一次长期联系／定联任务。</p><em>成果：结果文件和下一步</em></div>
+          <div class="route-stage reveal" style="--i:0"><span>0—25 分钟</span><b>先看见，再听懂</b><p>先看真实成果，再用办公室类比认识大模型、Agent 和 WorkBuddy。</p><em>成果：能用自己的话解释</em></div>
+          <div class="route-stage reveal" style="--i:1"><span>25—75 分钟</span><b>装好并做一次</b><p>完成安装、登录、选择工作目录，再下达第一个文件任务。</p><em>成果：5 个课堂文件夹</em></div>
+          <div class="route-stage active reveal" style="--i:2"><span>75—130 分钟</span><b>让它认识你</b><p>生成个人表达风格说明书，再补充个人工作画像。</p><em>成果：2 份长期资料</em></div>
+          <div class="route-stage reveal" style="--i:3"><span>130—180 分钟</span><b>跑通并带走</b><p>导入模拟 Excel，生成今日定联行动，再把 WorkBuddy 连接到手机。</p><em>成果：行动表 + 手机入口</em></div>
         </div>
         <div class="route-outcomes reveal" style="--i:4">
           <div><b>装得上</b><span>能进入首页</span></div><div><b>像自己</b><span>表达有个人风格</span></div><div><b>认得我</b><span>知道你是谁</span></div><div><b>做成事</b><span>交付可用结果</span></div>
         </div>
-        <div class="lead-band reveal" style="--i:5">今天不用学完所有功能，只要沿着这条路线，把四个看得见的成果留在自己的电脑里。</div>`
+        <div class="lead-band reveal" style="--i:5">今天不用学完所有功能，只要沿着这条路线，把五个看得见的成果留在自己的电脑里。</div>`
     },
     {
       module:"概念扫盲", color:"#155eef", kicker:"先找到起点", title:"你现在从哪一步开始，都能跟上",
@@ -88,30 +107,34 @@
         <div class="class-rhythm reveal" style="--i:4"><div><b>1</b><span>老师先演示</span></div><i>→</i><div><b>2</b><span>全班一起做</span></div><i>→</i><div><b>3</b><span>验收再翻页</span></div><strong>提示词可直接复制；同一问题超过 2 分钟，先找小郭同学补齐。</strong></div>`
     },
     {
-      module:"概念扫盲", color:"#155eef", kicker:"先建立画面", title:"一张图看懂：AI、大模型与 AI 工具",
+      module:"概念扫盲", color:"#155eef", kicker:"先建立画面", title:"把 WorkBuddy 想成一间 AI 办公室",
       body:`
-        <div class="concept-map dense">
-          <div class="concept-card reveal" style="--i:0"><span class="card-number">AI｜范围</span><h2>人工智能</h2><p>一个总称，不是某一个软件。</p><ul><li>识别：看懂文字、图片和声音</li><li>理解：判断意图和信息关系</li><li>生成：产出文字、图片和方案</li></ul><div class="concept-formal">今天只学“帮我们工作”的部分</div></div>
-          <div class="concept-card reveal" style="--i:1"><span class="card-number">LLM｜大脑</span><h2>大语言模型</h2><p>负责理解和生成语言的核心能力。</p><ul><li>国内：DeepSeek 等</li><li>海外：GPT、Claude、Gemini 等</li><li>课堂保持 Auto，不比较模型排名</li></ul><div class="concept-formal">换大脑，不等于换工作方法</div></div>
-          <div class="concept-card reveal" style="--i:2"><span class="card-number">TOOL｜工作台</span><h2>AI 工具</h2><p>把模型放进可以操作的产品里。</p><ul><li>对话和阅读资料</li><li>处理文件和执行步骤</li><li>交付可查看、可修改的结果</li></ul><div class="concept-formal">WorkBuddy 是桌面 Agent 工作台</div></div>
+        <div class="office-analogy reveal" style="--i:0">
+          <div class="office-sign"><span>SPACE｜空间</span><b>一间专门做某类工作的办公室</b><p>同一类资料、任务和规则都留在这里，下次回来还能接着做。</p></div>
+          <div class="office-grid">
+            <div class="analogy-object desk reveal" style="--i:1"><span>WORKBUDDY</span><h2>办公桌</h2><p>把对话、文件、工具和结果放在同一个工作台上。</p></div>
+            <div class="analogy-object colleague reveal" style="--i:2"><span>AGENT</span><h2>会执行的同事</h2><p>不只回答，还会读资料、拆步骤、操作文件并交付结果。</p></div>
+            <div class="analogy-object brain reveal" style="--i:3"><span>大模型</span><h2>同事的大脑</h2><p>GPT、Claude、Gemini、DeepSeek，像能力特点不同的大脑。</p></div>
+            <div class="analogy-object cabinet reveal" style="--i:4"><span>资料与规则</span><h2>办公室里的文件柜</h2><p>个人介绍、表达风格和业务资料，决定它怎样为你工作。</p></div>
+          </div>
         </div>
-        <div class="concept-flow reveal" style="--i:3"><span>你交代任务</span><i>→</i><span>WorkBuddy 组织工作</span><i>→</i><span>大模型理解与生成</span><i>→</i><span>你检查结果</span></div>`
+        <div class="concept-flow reveal" style="--i:5"><span>进入专属空间</span><i>→</i><span>Agent 读取背景</span><i>→</i><span>大模型思考</span><i>→</i><span>WorkBuddy 交付文件</span></div>`
     },
     {
-      module:"概念扫盲", color:"#155eef", kicker:"三个高频词", title:"三个词只记住一条关系：资料 + 任务 = 结果",
+      module:"概念扫盲", color:"#155eef", kicker:"再理解三个词", title:"给 AI 交工作，就像给同事递一张任务单",
       body:`
-        <div class="three-terms compact">
-          <div class="term-block reveal" style="--i:0"><h2>Token</h2><strong>AI 阅读内容的小片段</strong><p>不完全等于汉字数。新手只需知道：资料越多，AI 需要阅读和处理的内容越多。</p></div>
-          <div class="term-block reveal" style="--i:1"><h2>提示词</h2><strong>你交代给 AI 的任务说明</strong><p>说清目标、参考资料、输出格式和检查标准，结果才更稳定。</p></div>
-          <div class="term-block reveal" style="--i:2"><h2>上下文</h2><strong>AI 这次工作时能看到的背景</strong><p>你的介绍、样本、文件和前面对话，都会影响它这一次怎么做。</p></div>
+        <div class="briefing-analogy">
+          <div class="analogy-term reveal" style="--i:0"><span>上下文</span><h2>同事桌上已经摊开的背景资料</h2><p>你的介绍、样本、文件和前面对话，决定它从什么背景开始理解。</p><em>资料不在桌上，它就不能凭空知道。</em></div>
+          <div class="analogy-term active reveal" style="--i:1"><span>提示词</span><h2>写给同事的工作任务单</h2><p>说清要做什么、参考什么、交付什么，以及最后怎样算合格。</p><em>“帮我弄一下”不是一份清晰任务单。</em></div>
+          <div class="analogy-term reveal" style="--i:2"><span>Token</span><h2>把文字切成一小片一小片来阅读</h2><p>像同事按小纸条逐段读资料。资料越多，要读的小片段越多。</p><em>Token 表示阅读量，不代表 AI 有多聪明。</em></div>
         </div>
-        <div class="task-example reveal" style="--i:3">
-          <span class="example-label">同一个任务：帮我整理这份会议记录</span>
-          <div class="example-step"><b>上下文</b><p>这是今天 90 分钟的团队会议记录。</p></div><i>+</i>
-          <div class="example-step"><b>提示词</b><p>提取负责人、任务和截止时间。</p></div><i>=</i>
-          <div class="example-step active"><b>可验收结果</b><p>生成《行动清单.md》，缺失信息标“待确认”。</p></div>
+        <div class="analogy-equation reveal" style="--i:3">
+          <div><b>背景资料</b><span>90 分钟会议记录</span></div><i>+</i>
+          <div><b>任务单</b><span>提取负责人、任务和期限</span></div><i>+</i>
+          <div><b>验收标准</b><span>缺失信息标“待确认”</span></div><i>=</i>
+          <div class="active"><b>交付物</b><span>《行动清单.md》</span></div>
         </div>
-        <div class="lead-band reveal" style="--i:4">今天不计算 Token，也不研究参数。只练习把资料、任务和验收标准交代清楚。</div>`
+        <div class="lead-band reveal" style="--i:4">新手先记住：把背景放在桌上，把任务写成清单，再告诉同事什么叫“做完”。今天不计算 Token，也不研究参数。</div>`
     },
     {
       module:"概念扫盲", color:"#155eef", kicker:"关键区别", title:"聊天 AI 回答问题，Agent 推进任务",
@@ -407,108 +430,140 @@
     },
     {
       type:"section", module:"第一个流程", color:"#155eef", kicker:"模块四",
-      title:"只跑通一个长期联系案例",
-      body:sectionBody("04","从一份案例，到一条可发送的表达","保险行业把有节奏地联系和服务客户叫“定联”。普通学员可以把它理解为：基于真实关系，不打扰地恢复一段重要联系。","关系分析、联系表达和下一次行动",[
-        {title:"给对背景",desc:"对象、关系、现状和已知事实。"},
-        {title:"定小目标",desc:"先恢复联系，不急着解决所有问题。"},
-        {title:"生成三种表达",desc:"比较轻松问候、提供价值和自然探询。"},
-        {title:"选一条并记录",desc:"改成能发的话，留下下一次行动。"}
-      ],"课堂只跑一个统一案例：老师做一遍、全班跟一遍、课后再换成自己的场景。")
+      title:"从一张客户表，到今天的定联行动",
+      body:sectionBody("04","只跑通一个 Excel 定联流程","保险行业把有节奏地联系和服务客户叫“定联”。普通学员可以把它理解为：从一张长期联系人表里，找出今天最值得恢复联系的人。","一份《今日定联行动表.xlsx》",[
+        {title:"看懂数据",desc:"先认识联系时间、关系状态、线索和边界。"},
+        {title:"导入文件",desc:"把模拟 Excel 放进统一课堂目录。"},
+        {title:"选出 3 人",desc:"综合判断，不只按天数机械排序。"},
+        {title:"生成行动",desc:"给出理由、开场、下一步和下次日期。"}
+      ],"老师先演示，全班使用同一份 12 条模拟数据跟做；原始 Excel 全程保留不改。")
     },
     {
-      module:"第一个流程", color:"#155eef", kicker:"课堂统一案例", title:"两个月没有联系，怎样自然地重新开口",
+      module:"第一个流程", color:"#155eef", kicker:"先看懂数据", title:"打开模拟客户表，只认识七个关键字段",
       body:`
-        <div class="case-layout">
-          <div class="case-person reveal" style="--i:0"><span class="case-label">课堂对象 A</span><h2>42 岁女性企业主</h2><p>从事儿童旅游项目，有一个十多岁的女儿。之前聊过养老和教育，但没有深入。</p></div>
-          <div class="case-facts">
-            <div class="case-fact reveal" style="--i:1"><b>关系基础</b><span>认识一段时间，已经有基本信任。</span></div>
-            <div class="case-fact reveal" style="--i:2"><b>当前状态</b><span>最近一个月没有联系，也没有新的沟通记录。</span></div>
-            <div class="case-fact reveal" style="--i:3"><b>本次目标</b><span>先恢复自然联系，了解近况，不急着谈产品。</span></div>
-            <div class="case-fact reveal" style="--i:4"><b>沟通边界</b><span>不虚构关心、不制造焦虑、不替对方下结论。</span></div>
+        <div class="sheet-stage reveal" style="--i:0">
+          <div class="sheet-toolbar"><span>04_课堂模拟客户定联表.xlsx</span><b>模拟客户表｜12 条课堂数据</b><em>仅供教学</em></div>
+          <div class="sheet-table">
+            <div class="sheet-row sheet-head"><span>客户编号</span><span>模拟称呼</span><span>最近联系</span><span>天数</span><span>关系状态</span><span>可联系线索</span><span>基础优先级</span></div>
+            <div class="sheet-row hot"><span>M001</span><span>陈女士（模拟）</span><span>2026-05-02</span><span>75</span><span>基础熟悉</span><span>女儿准备暑期研学</span><span>A｜本周优先</span></div>
+            <div class="sheet-row hot"><span>M006</span><span>刘先生（模拟）</span><span>2026-03-01</span><span>137</span><span>曾深度沟通</span><span>近期情况不明</span><span>A｜本周优先</span></div>
+            <div class="sheet-row"><span>M009</span><span>吴女士（模拟）</span><span>2026-05-25</span><span>52</span><span>基础熟悉</span><span>孩子近期入园</span><span>B｜本周联系</span></div>
+            <div class="sheet-row hot"><span>M010</span><span>郑先生（模拟）</span><span>2026-02-15</span><span>151</span><span>较久未联系</span><span>可能更换居住城市</span><span>A｜本周优先</span></div>
           </div>
         </div>
-        <div class="lead-band reveal" style="--i:5">全班先使用同一个案例。跑通之后，课后再换成自己的真实场景。</div>`
+        <div class="sheet-summary reveal" style="--i:1"><div><b>时间</b><span>多久没有联系</span></div><div><b>关系</b><span>熟悉度与上次进展</span></div><div><b>线索</b><span>有无自然切入口</span></div><div><b>边界</b><span>哪些话题不要碰</span></div></div>
+        <div class="lead-band reveal" style="--i:2">“基础优先级”只是第一轮提示，不是最终答案。真正的判断要同时看时间、关系、线索、边界和人工备注。</div>`
     },
     {
-      module:"第一个流程", color:"#155eef", kicker:"四格任务卡", title:"第一次下任务，只说清四件事",
+      type:"practice", module:"第一个流程", color:"#155eef", kicker:"导入模拟 Excel", title:"把表格放进课堂目录，再让 WorkBuddy 先核对",
       body:`
-        <div class="task-grid">
-          <div class="task-card reveal" style="--i:0"><span class="card-number">01</span><h2>对象是谁</h2><p>42 岁女性企业主，之前聊过养老和教育。</p></div>
-          <div class="task-card reveal" style="--i:1"><span class="card-number">02</span><h2>现在怎样</h2><p>一个月没有联系，近期情况不清楚。</p></div>
-          <div class="task-card reveal" style="--i:2"><span class="card-number">03</span><h2>这次要什么</h2><p>恢复自然联系，了解近况，找到下一次沟通机会。</p></div>
-          <div class="task-card reveal" style="--i:3"><span class="card-number">04</span><h2>不能做什么</h2><p>不直接推产品，不假装熟悉，不编造客户需求。</p></div>
+        <div class="file-import-layout">
+          <div class="file-drop reveal" style="--i:0"><span>课堂文件</span><b>04_课堂模拟客户定联表.xlsx</b><i>↓</i><strong>我的 AI 工作助理<br>／04_长期联系案例</strong><em>保留原文件，不要改名</em></div>
+          <div class="import-steps">
+            <div class="step-card reveal" style="--i:1"><b>1. 放入文件夹</b><span>把老师发的 Excel 放进“04_长期联系案例”。</span></div>
+            <div class="step-card reveal" style="--i:2"><b>2. 新建一个任务</b><span>在同一个课堂工作目录里选择“做一做”。</span></div>
+            <div class="step-card reveal" style="--i:3"><b>3. 先核对再分析</b><span>确认 4 张工作表、12 条记录和字段名称。</span></div>
+            <div class="step-card reveal" style="--i:4"><b>4. 原表只读</b><span>所有分析另存为新文件，原始 Excel 不修改。</span></div>
+          </div>
         </div>
-        <div class="lead-band reveal" style="--i:4">目标不是一次成交，而是完成一次自然、尊重、有下一步的联系。</div>`
+        ${actionBar("投屏演示文件移动和任务入口","把 Excel 放入统一目录并找到它","WorkBuddy 能读到 4 张表和 12 条记录")}`
     },
     {
-      type:"prompt", module:"第一个流程", color:"#155eef", kicker:"课堂标准提示词", title:"复制提示词，跑通第一次长期联系／定联",
+      type:"prompt", module:"第一个流程", color:"#155eef", kicker:"课堂标准提示词", title:"让 WorkBuddy 从 12 条数据里选出今天的 3 个行动",
       body:promptBody({
-        guide:"全班使用同一案例", note:"先跑通，再替换。不要在课堂上临时使用复杂的真实客户资料。", output:"关系分析 + 3 条表达 + 下一步计划", label:"课堂标准提示词 04",
-        text:`请先读取《个人表达风格说明书》和《我的个人工作画像》，再完成下面这次长期联系任务。
+        guide:"同一份表，全班一起跑", note:"先核对、再选择、最后另存。排序可以不同，但每个理由都必须回到表中事实。", output:"今日定联行动表.xlsx", label:"Excel 定联提示词 04",
+        text:`请先读取《个人表达风格说明书》和《我的个人工作画像》，再读取“04_长期联系案例/04_课堂模拟客户定联表.xlsx”。
 
-【对象】
-42 岁女性企业主，从事儿童旅游项目，有一个十多岁的女儿。
+先核对：
+- 文件包含“课堂说明、模拟客户表、课堂输出模板、检查”4张表
+- “模拟客户表”共12条记录
+- 以“课堂说明”里的课堂基准日期为准
+- 原始Excel只读，不修改、不覆盖
 
-【关系与现状】
-之前聊过养老和教育，但没有深入。已经一个月没有联系，近期情况不清楚。
+任务：
+综合最近联系天数、关系状态、可联系线索、联系边界和人工备注，选出今天最值得优先联系的3位对象。“基础优先级”只作参考，不能只按天数排序。
 
-【本次目标】
-先恢复自然联系，了解近况，不急着谈产品。
-
-【沟通边界】
-不虚构关心，不制造焦虑，不直接推产品，不替对方下结论。
-
-请输出：
-1. 已知事实、未知信息和需要确认的问题
-2. 本次联系最合适的一个小目标
-3. 三种微信开场：轻松问候型、提供价值型、自然探询型
-4. 对方可能出现的三种回应，以及我可以怎样继续
-5. 本次不建议谈的内容
-6. 下一步行动和建议的下次联系时间
+每位对象输出：
+1. 客户编号和模拟称呼
+2. 选择原因，必须引用表中事实
+3. 本次联系的一个小目标
+4. 建议渠道
+5. 一条80字以内的自然开场
+6. 可能回应和下一步
+7. 建议下次联系日期
 
 验收标准：
-- 已知事实与未知信息必须分开
-- 每条微信表达不超过 80 字，只包含一个联系目标
-- 不新增案例中没有提供的客户信息
-- 语言自然、尊重，并给对方留下回复空间
+- 不新增表格中没有的事实
+- 不制造焦虑，不直接推产品
+- 每条开场只包含一个联系目标
+- 结果恰好3条，并说明为什么现在联系
 
-请把最终结果保存为“04_长期联系案例/课堂定联案例.md”。`
-      }) + actionBar("发送统一案例并观察执行","在右侧预览并核对四条标准","文件保存且 6 部分结果完整")
+请另存为“04_长期联系案例/今日定联行动表.xlsx”，不要修改原始Excel。`
+      }) + actionBar("复制并发送整段提示词","观察它先核对、再分析、最后创建文件","右侧出现恰好 3 条定联行动")
     },
     {
-      module:"第一个流程", color:"#155eef", kicker:"选择而不是全用", title:"从三个表达中，只选择最像你的一条",
+      module:"第一个流程", color:"#155eef", kicker:"直观反馈", title:"12 条数据，最后只看 3 个可执行结果",
       body:`
-        <div class="expression-grid">
-          <div class="expression-card reveal" style="--i:0"><b>方案 A</b><h2>轻松问候型</h2><p>适合关系比较熟、只是有一段时间没有联系的对象。</p></div>
-          <div class="expression-card active reveal" style="--i:1"><b>方案 B</b><h2>提供价值型</h2><p>先分享一个与对方工作或家庭有关的信息，再自然询问近况。</p></div>
-          <div class="expression-card reveal" style="--i:2"><b>方案 C</b><h2>自然探询型</h2><p>适合对方最近有明确事件或变化，可以从真实话题切入。</p></div>
+        <div class="data-to-action">
+          <div class="data-stack reveal" style="--i:0"><span>输入</span><b>12 条模拟客户数据</b><div>${Array.from({length:12},(_,i)=>`<i style="--row:${i}"></i>`).join("")}</div><p>字段很多，不要求你逐行手工筛选。</p></div>
+          <div class="transform-arrow reveal" style="--i:1"><span>综合判断</span><b>→</b><em>时间 + 关系 + 线索 + 边界</em></div>
+          <div class="action-cards">
+            <div class="action-card reveal" style="--i:2"><span>参考 01</span><b>M010｜郑先生（模拟）</b><p>151 天未联系；先确认近况与联系是否方便。</p><em>小目标：恢复沟通入口</em></div>
+            <div class="action-card reveal" style="--i:3"><span>参考 02</span><b>M006｜刘先生（模拟）</b><p>137 天未联系；曾深度沟通，但近期信息不足。</p><em>小目标：了解最近变化</em></div>
+            <div class="action-card reveal" style="--i:4"><span>参考 03</span><b>M003｜林女士（模拟）</b><p>97 天未联系；只见过一次，必须避免假装熟悉。</p><em>小目标：自然重启关系</em></div>
+          </div>
         </div>
-        <div class="lead-band reveal" style="--i:3">不要把三条都发出去。选择一条，再告诉 WorkBuddy：“保留方向，改得更像我的微信表达。”</div>`
+        <div class="lead-band reveal" style="--i:5">这是参考结果，不要求每台电脑逐字一致；真正要一致的是：只选 3 人、理由有事实、开场能发送、下一步能执行。</div>`
     },
     {
-      module:"第一个流程", color:"#155eef", kicker:"修改与保存", title:"最后一步：改成能发的话，并留下下一次行动",
+      module:"第一个流程", color:"#155eef", kicker:"验收与保存", title:"排序可以不同，但理由必须可解释",
       body:`
-        <div class="save-layout">
-          <div class="save-panel reveal" style="--i:0"><h2>在右侧验收产物</h2><ol><li>打开“课堂定联案例.md”</li><li>核对事实与未知信息是否分开</li><li>选择最像自己的一条表达</li><li>不满意就指出具体问题继续修改</li></ol></div>
-          <div class="save-panel reveal" style="--i:1"><h2>为下一次联系留记录</h2><ol><li>保留本次联系目标</li><li>写下建议联系时间</li><li>发送后补充真实反馈</li><li>下次在同一任务里继续</li></ol></div>
+        <div class="save-layout excel-review">
+          <div class="save-panel reveal" style="--i:0"><h2>先检查原始文件</h2><ol><li>原始 Excel 仍然存在</li><li>4 张工作表没有被覆盖</li><li>12 条模拟数据保持不变</li><li>新结果另存为独立文件</li></ol></div>
+          <div class="save-panel reveal" style="--i:1"><h2>再检查行动表</h2><ol><li>恰好选择 3 位对象</li><li>每条理由都能在原表找到</li><li>开场不超过 80 字且像自己</li><li>每位都有下一步和日期</li></ol></div>
         </div>
         <div class="use-strip compact">
-          <div class="use-item reveal" style="--i:2"><b>发送前读一遍</b><span>这句话像我本人会说的吗？</span></div>
-          <div class="use-item reveal" style="--i:3"><b>只保留一个目标</b><span>先获得自然回复，不同时谈多个话题。</span></div>
-          <div class="use-item reveal" style="--i:4"><b>发送后补记录</b><span>把真实反馈交给 WorkBuddy，再决定下一步。</span></div>
+          <div class="use-item reveal" style="--i:2"><b>AI 负责初筛</b><span>帮你从多条记录里找到值得先看的对象。</span></div>
+          <div class="use-item reveal" style="--i:3"><b>你负责判断</b><span>确认是否合适，删掉不真实或不自然的表达。</span></div>
+          <div class="use-item reveal" style="--i:4"><b>结果继续积累</b><span>发送后记录真实反馈，下次继续使用。</span></div>
         </div>
-        <div class="lead-band reveal" style="--i:5">完成后在群里回复：第一个流程跑通。真正的工作流包含“准备、执行、记录、继续”，不只是一段文案。</div>`
+        <div class="lead-band reveal" style="--i:5">完成后在群里回复：定联表跑通。真正的工作流不是“一键群发”，而是让 AI 帮你准备，让你更认真地完成每一次联系。</div>`
     },
     {
-      module:"收束", color:"#f59e0b", kicker:"现场验收", title:"今天每个人都应该带走四份成果",
+      type:"practice", module:"手机连接", color:"#0b9bd7", kicker:"最后一个现场动作", title:"把 WorkBuddy 连接到手机",
       body:`
-        <div class="outcome-grid">
+        <div class="mobile-connect-grid">
+          <figure class="mobile-shot reveal" style="--i:0"><div><img src="images/mobile-assistant-settings.webp" alt="WorkBuddy 助理设置入口"></div><figcaption><b>1. 打开助理设置</b><span>桌面左侧“助理”旁点击设置。</span></figcaption></figure>
+          <figure class="mobile-shot reveal" style="--i:1"><div><img src="images/mobile-assistant-qr.webp" alt="微信助理二维码"></div><figcaption><b>2. 生成二维码</b><span>进入“微信助理集成”，点击配置。</span></figcaption></figure>
+          <figure class="mobile-shot reveal" style="--i:2"><div><img src="images/mobile-assistant-bound.webp" alt="微信助理已连接"></div><figcaption><b>3. 微信扫码绑定</b><span>卡片显示“已连接／已绑定”才算完成。</span></figcaption></figure>
+        </div>
+        ${actionBar("投屏完成一次扫码绑定","拿出手机扫码并等待连接状态","桌面端显示已连接或已绑定")}
+        <div class="lead-band reveal" style="--i:5">二维码可能过期，过期后重新生成即可。绑定的是你自己的 WorkBuddy，不要拍摄或转发别人的二维码。</div>`
+    },
+    {
+      type:"practice", module:"手机连接", color:"#0b9bd7", kicker:"只读测试", title:"手机端先做一次不会改文件的安全测试",
+      body:`
+        <div class="mobile-test-layout">
+          <figure class="mini-program-shot reveal" style="--i:0"><div><img src="images/mobile-mini-program.webp" alt="WorkBuddy 手机小程序界面"></div><figcaption>手机端可以在电脑不在手边时继续发起任务。</figcaption></figure>
+          <div class="mobile-test-copy">
+            <div class="mode-compare reveal" style="--i:1"><div><b>本机模式</b><span>电脑需要在线，可读取已经授权的本地文件。</span></div><div><b>云端模式</b><span>电脑可以不在线，但不能直接读取电脑里的本地文件。</span></div></div>
+            <div class="readonly-prompt reveal" style="--i:2"><span>手机测试任务</span><p>请确认当前连接的是哪台电脑，并只读列出“我的 AI 工作助理”目录下的文件名。不要移动、修改、删除或发送任何文件。</p></div>
+            <div class="mobile-check reveal" style="--i:3"><b>完成标志</b><span>手机收到文件名列表；电脑里的原文件没有变化。</span></div>
+          </div>
+        </div>
+        <div class="lead-band reveal" style="--i:4">第一次连接只做“查看和确认”。等你理解本机与云端的区别后，再逐步尝试远程执行任务。</div>`
+    },
+    {
+      module:"收束", color:"#f59e0b", kicker:"现场验收", title:"今天每个人都应该带走五个看得见的成果",
+      body:`
+        <div class="outcome-grid five-results">
           <div class="result-card reveal" style="--i:0"><span class="card-number">01</span><h2>课堂文件夹</h2><p>我的 AI 工作助理／5 个统一子文件夹。</p></div>
           <div class="result-card reveal" style="--i:1"><span class="card-number">02</span><h2>风格说明书</h2><p>个人表达风格说明书.md</p></div>
           <div class="result-card reveal" style="--i:2"><span class="card-number">03</span><h2>个人工作画像</h2><p>我的个人工作画像.md</p></div>
-          <div class="result-card reveal" style="--i:3"><span class="card-number">04</span><h2>联系案例</h2><p>一条可修改表达和下一次行动计划。</p></div>
+          <div class="result-card reveal" style="--i:3"><span class="card-number">04</span><h2>定联行动表</h2><p>今日定联行动表.xlsx／恰好 3 条行动。</p></div>
+          <div class="result-card reveal" style="--i:4"><span class="card-number">05</span><h2>手机入口</h2><p>微信已绑定，并完成一次只读测试。</p></div>
         </div>
-        <div class="lead-band reveal" style="--i:4">没有四份文件，就不算真正完成；先补齐成果，再学习更多功能。</div>`
+        <div class="lead-band reveal" style="--i:5">不需要记住所有按钮。只要这些成果还在，你回家以后就能从今天完成的位置继续。</div>`
     },
     {
       module:"收束", color:"#f59e0b", kicker:"课后查阅", title:"不会的功能，不需要靠记忆硬撑",
@@ -528,13 +583,13 @@
           <div class="day-card reveal" style="--i:0"><b>DAY 1</b><strong>重新打开</strong><span>找到课堂任务和文件夹。</span></div>
           <div class="day-card reveal" style="--i:1"><b>DAY 2</b><strong>补一条样本</strong><span>加入一条真实表达。</span></div>
           <div class="day-card reveal" style="--i:2"><b>DAY 3</b><strong>更新风格书</strong><span>修改一条不准确规则。</span></div>
-          <div class="day-card reveal" style="--i:3"><b>DAY 4</b><strong>再跑案例</strong><span>重新做课堂定联案例。</span></div>
-          <div class="day-card reveal" style="--i:4"><b>DAY 5</b><strong>换真实场景</strong><span>去掉姓名和联系方式。</span></div>
-          <div class="day-card reveal" style="--i:5"><b>DAY 6</b><strong>继续修改</strong><span>根据反馈补充要求。</span></div>
+          <div class="day-card reveal" style="--i:3"><b>DAY 4</b><strong>再跑定联表</strong><span>重新生成 3 条今日行动。</span></div>
+          <div class="day-card reveal" style="--i:4"><b>DAY 5</b><strong>手机查看</strong><span>用只读任务找到课堂文件。</span></div>
+          <div class="day-card reveal" style="--i:5"><b>DAY 6</b><strong>继续修改</strong><span>根据结果补充一个要求。</span></div>
           <div class="day-card reveal" style="--i:6"><b>DAY 7</b><strong>提交成果</strong><span>截图并写一句复盘。</span></div>
         </div>
         <div class="after-class-grid">
-          <div class="after-class-card reveal" style="--i:7"><b>最低完成线</b><span>至少完成 DAY 1、DAY 3、DAY 4：能重新打开、能更新风格书、能再跑一次案例。</span></div>
+          <div class="after-class-card reveal" style="--i:7"><b>最低完成线</b><span>至少完成 DAY 1、DAY 3、DAY 4：能重新打开、能更新风格书、能再跑一次定联表。</span></div>
           <div class="after-class-card reveal" style="--i:8"><b>遇到问题怎么问</b><span>发一张截图，加一句“我做到哪一步、现在卡在哪里”，小郭同学可以更快定位。</span></div>
           <div class="after-class-card reveal" style="--i:9"><b>最终目标</b><span>七天后不依赖课堂，也能自己找到项目、补充资料、继续修改结果。</span></div>
         </div>`
@@ -549,7 +604,8 @@
             <div class="closing-step reveal" style="--i:1">装得上：WorkBuddy 已经可以正常使用</div>
             <div class="closing-step reveal" style="--i:2">像自己：AI 已读取你的表达风格</div>
             <div class="closing-step reveal" style="--i:3">认得我：个人工作画像已经保存</div>
-            <div class="closing-step reveal" style="--i:4">做成一件事：第一个长期联系流程已跑通</div>
+            <div class="closing-step reveal" style="--i:4">做成一件事：Excel 定联流程已经跑通</div>
+            <div class="closing-step reveal" style="--i:5">带走入口：手机已经连接并完成只读测试</div>
           </div>
         </div>`
     }
@@ -605,6 +661,9 @@
   const moduleLabel = q("#moduleLabel");
   const pageLabel = q("#pageLabel");
   const fullscreenButton = q("#fullscreenButton");
+  jumpInput.max = String(total);
+  q("#jumpTotal").textContent = `/ ${total}`;
+  q(".thumb-head span").textContent = `${total} 页`;
 
   function go(index, pushHash = true){
     current = Math.max(0,Math.min(total - 1,index));
